@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import api from '../utils/api';
+import { balanceView, paymentLine, pkr } from '../utils/balance';
 
 const LEVEL_COLORS = {
   'Hunarmand': '#6b7280',
@@ -24,12 +25,25 @@ export default function DashboardScreen({ navigation }) {
   const [refreshing, setRefreshing] = useState(false);
   const [togglingOnline, setTogglingOnline] = useState(false);
   const [blocked, setBlocked] = useState(null); // message when the account is suspended or banned
+  const [balance, setBalance] = useState(null); // commission owed to Ustad (cash jobs)
 
   useEffect(() => {
     fetchData();
   }, []);
 
+  // Separate from the rest so a slow or failed balance never breaks the dashboard.
+  // Works even for a suspended worker, so they can still see what they owe.
+  const fetchBalance = async () => {
+    try {
+      const res = await api.get('/commission/me');
+      setBalance(res.data);
+    } catch (error) {
+      // Older server or no network: just leave the card out.
+    }
+  };
+
   const fetchData = async () => {
+    fetchBalance();
     try {
       const [profileRes, earningsRes, bookingsRes] = await Promise.all([
         api.get('/workers/profile'),
@@ -156,6 +170,16 @@ export default function DashboardScreen({ navigation }) {
         </View>
       )}
 
+      {/* New jobs paused because too much commission is unpaid */}
+      {!blocked && balance?.blocked && (
+        <View style={styles.blockedBox}>
+          <Text style={styles.blockedTitle}>⚠️ Nai jobs ruki hui hain</Text>
+          <Text style={styles.blockedText}>
+            Aap par {pkr(balance.owed)} baqi hain. Ustad ko payment karein, phir jobs dobara milengi.
+          </Text>
+        </View>
+      )}
+
       {/* Online Toggle */}
       {!blocked && (
       <TouchableOpacity
@@ -253,6 +277,37 @@ export default function DashboardScreen({ navigation }) {
           </View>
         </View>
       )}
+
+      {/* Commission owed to Ustad */}
+      {(() => {
+        const view = balanceView(balance);
+        if (!view) return null;
+        const toneColor = { ok: '#10b981', normal: '#1a1a2e', warn: '#b45309', danger: '#ef4444' }[view.tone];
+        return (
+          <View style={styles.balanceCard}>
+            <Text style={[styles.cardTitle, { marginBottom: 4 }]}>💵 Ustad ka hissa</Text>
+            <Text style={[styles.balanceHeadline, { color: toneColor }]}>{view.headline}</Text>
+            <Text style={[styles.balanceNote, view.tone === 'warn' && { color: '#b45309' },
+              view.tone === 'danger' && { color: '#b91c1c' }]}>
+              {view.note}
+            </Text>
+            <Text style={styles.balanceTotals}>
+              Kul commission: {pkr(balance.earned)} · Ada kiya: {pkr(balance.paid)}
+            </Text>
+            {Array.isArray(balance.recentPayments) && balance.recentPayments.length > 0 && (
+              <View style={styles.balancePayments}>
+                <Text style={styles.balancePaymentsTitle}>Pichli payments</Text>
+                {balance.recentPayments.slice(0, 3).map((p) => (
+                  <Text key={p.id} style={styles.balancePaymentLine}>{paymentLine(p)}</Text>
+                ))}
+              </View>
+            )}
+            <TouchableOpacity style={styles.balanceDetailsBtn} onPress={() => navigation.navigate('Commission')}>
+              <Text style={styles.balanceDetailsText}>Poori tafseel dekhein ›</Text>
+            </TouchableOpacity>
+          </View>
+        );
+      })()}
 
       {/* Active Bookings */}
       <Text style={styles.sectionTitle}>📋 Bookings</Text>
@@ -379,6 +434,63 @@ const getStatusColor = (status) => {
 };
 
 const styles = StyleSheet.create({
+  balanceCard: {
+    backgroundColor: '#fff',
+    marginHorizontal: 16,
+    marginBottom: 16,
+    borderRadius: 12,
+    padding: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  balanceHeadline: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    marginTop: 4,
+  },
+  balanceNote: {
+    fontSize: 13,
+    color: '#555',
+    marginTop: 6,
+    lineHeight: 18,
+  },
+  balanceTotals: {
+    fontSize: 12,
+    color: '#888',
+    marginTop: 10,
+  },
+  balancePayments: {
+    borderTopWidth: 1,
+    borderTopColor: '#f0f0f0',
+    marginTop: 10,
+    paddingTop: 8,
+  },
+  balancePaymentsTitle: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#888',
+    marginBottom: 4,
+  },
+  balanceDetailsBtn: {
+    marginTop: 12,
+    paddingVertical: 10,
+    borderRadius: 8,
+    backgroundColor: '#f0eeff',
+    alignItems: 'center',
+  },
+  balanceDetailsText: {
+    color: '#6353f7',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  balancePaymentLine: {
+    fontSize: 13,
+    color: '#444',
+    marginTop: 2,
+  },
   blockedBox: {
     backgroundColor: '#fee2e2',
     borderRadius: 12,
