@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity,
-  StyleSheet, Alert, ActivityIndicator, RefreshControl
+  StyleSheet, Alert, ActivityIndicator, RefreshControl, Linking
 } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import api from '../utils/api';
@@ -346,6 +346,19 @@ export default function DashboardScreen({ navigation }) {
             <Text style={styles.bookingDetail}>
               📍 {booking.address}
             </Text>
+            {/* Phone is only sent by the server once the job is accepted */}
+            {(booking.customer_phone || ['accepted', 'on_the_way', 'arrived', 'in_progress'].includes(booking.status)) && (
+              <View style={styles.contactRow}>
+                {booking.customer_phone ? (
+                  <TouchableOpacity style={styles.contactBtn} onPress={() => callNumber(booking.customer_phone)}>
+                    <Text style={styles.contactBtnText}>📞 Call</Text>
+                  </TouchableOpacity>
+                ) : null}
+                <TouchableOpacity style={styles.contactBtn} onPress={() => openDirections(booking)}>
+                  <Text style={styles.contactBtnText}>🗺️ Directions</Text>
+                </TouchableOpacity>
+              </View>
+            )}
             <Text style={styles.bookingDetail}>
               💰 PKR {booking.amount}
             </Text>
@@ -420,6 +433,21 @@ export default function DashboardScreen({ navigation }) {
   );
 }
 
+const callNumber = (phone) => {
+  Linking.openURL(`tel:${phone}`).catch(() => Alert.alert('Error', 'Could not open the phone dialer'));
+};
+
+// Opens Google Maps: exact pin when the customer shared their location,
+// otherwise a search for the typed address.
+const openDirections = (booking) => {
+  const lat = Number(booking.latitude);
+  const lng = Number(booking.longitude);
+  const url = booking.latitude != null && booking.longitude != null && Number.isFinite(lat) && Number.isFinite(lng)
+    ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(booking.address || '')}`;
+  Linking.openURL(url).catch(() => Alert.alert('Error', 'Could not open maps'));
+};
+
 const getStatusColor = (status) => {
   const colors = {
     pending: '#f59e0b',
@@ -434,6 +462,23 @@ const getStatusColor = (status) => {
 };
 
 const styles = StyleSheet.create({
+  contactRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 8,
+  },
+  contactBtn: {
+    flex: 1,
+    backgroundColor: '#f0eeff',
+    borderRadius: 8,
+    paddingVertical: 9,
+    alignItems: 'center',
+  },
+  contactBtnText: {
+    color: '#6353f7',
+    fontWeight: '600',
+    fontSize: 14,
+  },
   balanceCard: {
     backgroundColor: '#fff',
     marginHorizontal: 16,
