@@ -70,6 +70,22 @@ export default function LoginScreen({ navigation }) {
               <Text style={styles.buttonText}>Login</Text>
             )}
           </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.forgotButton}
+            onPress={() => navigation.navigate('ForgotPassword')}
+          >
+            <Text style={styles.forgotText}>Password bhool gaye?</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.registerButton}
+            onPress={() => navigation.navigate('Register')}
+          >
+            <Text style={styles.registerText}>
+              Naye worker hain? <Text style={styles.registerBold}>Register karein</Text>
+            </Text>
+          </TouchableOpacity>
         </View>
 
       </View>
@@ -78,6 +94,26 @@ export default function LoginScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  forgotButton: {
+    alignItems: 'center',
+    marginTop: 14,
+  },
+  forgotText: {
+    color: '#6353f7',
+    fontSize: 14,
+  },
+  registerButton: {
+    alignItems: 'center',
+    marginTop: 14,
+  },
+  registerText: {
+    color: '#666',
+    fontSize: 14,
+  },
+  registerBold: {
+    color: '#6353f7',
+    fontWeight: 'bold',
+  },
   container: {
     flex: 1,
     backgroundColor: '#1a1a2e',
