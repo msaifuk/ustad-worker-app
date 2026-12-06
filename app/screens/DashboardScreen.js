@@ -30,7 +30,7 @@ export default function DashboardScreen({ navigation }) {
   const [balance, setBalance] = useState(null); // commission owed to Ustad (cash jobs)
 
   // Tapping a job notification opens that job.
-  useOpenBookingFromNotification(navigation, ['new_job', 'booking_cancelled']);
+  useOpenBookingFromNotification(navigation, ['new_job', 'booking_cancelled', 'new_review']);
 
   useEffect(() => {
     fetchData();
@@ -316,6 +316,10 @@ export default function DashboardScreen({ navigation }) {
           </View>
         );
       })()}
+
+      <TouchableOpacity style={styles.accountBtn} onPress={() => navigation.navigate('Reviews')}>
+        <Text style={styles.accountText}>⭐ Meri reviews aur rating</Text>
+      </TouchableOpacity>
 
       <TouchableOpacity style={styles.accountBtn} onPress={() => navigation.navigate('Account')}>
         <Text style={styles.accountText}>👤 Account, password aur madad</Text>
