@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import api from '../utils/api';
 import { slotLabel } from '../utils/slots';
 import { balanceView, paymentLine, pkr } from '../utils/balance';
+import { useOpenBookingFromNotification } from '../utils/openFromNotification';
 
 const LEVEL_COLORS = {
   'Hunarmand': '#6b7280',
@@ -27,6 +28,9 @@ export default function DashboardScreen({ navigation }) {
   const [togglingOnline, setTogglingOnline] = useState(false);
   const [blocked, setBlocked] = useState(null); // message when the account is suspended or banned
   const [balance, setBalance] = useState(null); // commission owed to Ustad (cash jobs)
+
+  // Tapping a job notification opens that job.
+  useOpenBookingFromNotification(navigation, ['new_job', 'booking_cancelled']);
 
   useEffect(() => {
     fetchData();
@@ -90,7 +94,7 @@ export default function DashboardScreen({ navigation }) {
       Alert.alert('✅ Updated!', `Booking ${status}!`);
       fetchData();
     } catch (error) {
-      Alert.alert('Error', 'Could not update booking');
+      Alert.alert('Error', error.response?.data?.message || 'Could not update booking');
     }
   };
 
@@ -435,6 +439,13 @@ export default function DashboardScreen({ navigation }) {
                 <Text style={styles.actionBtnText}>✅ Mark Complete</Text>
               </TouchableOpacity>
             )}
+
+            <TouchableOpacity
+              style={styles.detailsLink}
+              onPress={() => navigation.navigate('BookingDetail', { id: booking.id })}
+            >
+              <Text style={styles.detailsLinkText}>Tafseel dekhein ›</Text>
+            </TouchableOpacity>
           </View>
         ))
       )}
@@ -803,6 +814,16 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#888',
     textAlign: 'center',
+  },
+  detailsLink: {
+    alignSelf: 'flex-end',
+    paddingTop: 10,
+    paddingLeft: 16,
+  },
+  detailsLinkText: {
+    color: '#6353f7',
+    fontSize: 13,
+    fontWeight: '600',
   },
   bookingCard: {
     backgroundColor: '#fff',
