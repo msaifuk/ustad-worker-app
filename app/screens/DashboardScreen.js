@@ -8,6 +8,7 @@ import api from '../utils/api';
 import { slotLabel } from '../utils/slots';
 import { balanceView, paymentLine, pkr } from '../utils/balance';
 import { useOpenBookingFromNotification } from '../utils/openFromNotification';
+import { currentLocation, hasLocationPermission, useShareLocation } from '../utils/location';
 
 const LEVEL_COLORS = {
   'Hunarmand': '#6b7280',
@@ -30,7 +31,14 @@ export default function DashboardScreen({ navigation }) {
   const [balance, setBalance] = useState(null); // commission owed to Ustad (cash jobs)
 
   // Tapping a job notification opens that job.
-  useOpenBookingFromNotification(navigation, ['new_job', 'booking_cancelled', 'new_review']);
+  useOpenBookingFromNotification(navigation, ['new_job', 'booking_cancelled', 'new_review', 'chat']);
+
+  // Share location while online, so jobs come from nearby and customers can see us coming.
+  const [noLocation, setNoLocation] = useState(false);
+  useShareLocation(isOnline && !blocked, bookings.some((b) => b.status === 'on_the_way'));
+  useEffect(() => {
+    if (isOnline) hasLocationPermission().then((ok) => setNoLocation(!ok));
+  }, [isOnline]);
 
   useEffect(() => {
     fetchData();
@@ -78,9 +86,20 @@ export default function DashboardScreen({ navigation }) {
   const toggleOnline = async () => {
     setTogglingOnline(true);
     try {
-      const response = await api.put('/workers/toggle-online');
+      // Going online: send where we are, so the nearest jobs come to us.
+      const loc = isOnline ? null : await currentLocation(true);
+      const response = await api.put('/workers/toggle-online', loc || {});
       setIsOnline(response.data.is_online);
-      Alert.alert('Status', response.data.message);
+      if (response.data.is_online && !loc) {
+        setNoLocation(true);
+        Alert.alert(
+          'Location band hai',
+          'Aap online hain, lekin location ke baghair aapko qareeb ki jobs kam milengi. Settings mein Ustad Partner ko Location ki ijazat dein aur GPS on karein.'
+        );
+      } else {
+        if (loc) setNoLocation(false);
+        Alert.alert('Status', response.data.message);
+      }
     } catch (error) {
       Alert.alert('Error', error.response?.data?.message || 'Could not update status');
     } finally {
@@ -206,6 +225,18 @@ export default function DashboardScreen({ navigation }) {
           </>
         )}
       </TouchableOpacity>
+      )}
+
+      {!blocked && isOnline && noLocation && (
+        <TouchableOpacity style={styles.locationWarn} onPress={async () => {
+          const loc = await currentLocation(true);
+          if (loc) { await api.put('/workers/location', loc).catch(() => {}); setNoLocation(false); }
+          else Linking.openSettings().catch(() => {});
+        }}>
+          <Text style={styles.locationWarnText}>
+            📍 Location band hai — qareeb ki jobs nahi milengi. Yahan tap karke Location ki ijazat dein.
+          </Text>
+        </TouchableOpacity>
       )}
 
       {/* Level Card */}
@@ -362,6 +393,14 @@ export default function DashboardScreen({ navigation }) {
             <Text style={styles.bookingDetail}>
               📍 {booking.address}
             </Text>
+            {booking.unread_messages > 0 ? (
+              <TouchableOpacity onPress={() => navigation.navigate('Chat', { id: booking.id, name: booking.customer_name })}>
+                <Text style={styles.unreadText}>💬 {booking.unread_messages} naya message — parhein</Text>
+              </TouchableOpacity>
+            ) : null}
+            {booking.distance_km != null ? (
+              <Text style={styles.distanceText}>📏 Aap se {booking.distance_km} km door</Text>
+            ) : null}
             {booking.scheduled_for ? (
               <Text style={styles.scheduledText}>📅 Waqt: {slotLabel(booking.scheduled_for)}</Text>
             ) : null}
@@ -818,6 +857,32 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#888',
     textAlign: 'center',
+  },
+  unreadText: {
+    fontSize: 13,
+    color: '#ef4444',
+    fontWeight: '700',
+    marginBottom: 4,
+  },
+  distanceText: {
+    fontSize: 13,
+    color: '#6353f7',
+    fontWeight: '600',
+    marginBottom: 4,
+  },
+  locationWarn: {
+    marginHorizontal: 16,
+    marginBottom: 12,
+    padding: 12,
+    borderRadius: 10,
+    backgroundColor: '#fff7ed',
+    borderWidth: 1,
+    borderColor: '#fdba74',
+  },
+  locationWarnText: {
+    color: '#9a3412',
+    fontSize: 13,
+    lineHeight: 18,
   },
   detailsLink: {
     alignSelf: 'flex-end',

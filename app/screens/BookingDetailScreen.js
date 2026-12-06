@@ -190,6 +190,17 @@ export default function BookingDetailScreen({ navigation, route }) {
             ) : booking.status === 'pending' ? (
               <Text style={styles.muted}>Accept karne ke baad number aur directions milenge.</Text>
             ) : null}
+            {booking.can_chat || booking.message_count > 0 ? (
+              <TouchableOpacity
+                style={styles.chatBtn}
+                onPress={() => navigation.navigate('Chat', { id: booking.id, name: booking.customer_name })}
+              >
+                <Text style={styles.chatText}>
+                  💬 {booking.can_chat ? 'Customer se chat karein' : 'Chat dekhein'}
+                  {booking.unread_messages > 0 ? `  (${booking.unread_messages} naye)` : ''}
+                </Text>
+              </TouchableOpacity>
+            ) : null}
           </View>
 
           {next ? (
@@ -277,6 +288,8 @@ const styles = StyleSheet.create({
   contactBtn: { flex: 1, backgroundColor: '#6353f7', borderRadius: 8, padding: 12, alignItems: 'center' },
   contactText: { color: '#fff', fontWeight: '600', fontSize: 14 },
   actions: { marginBottom: 12 },
+  chatBtn: { borderWidth: 1, borderColor: '#6353f7', borderRadius: 8, padding: 12, alignItems: 'center', marginTop: 10, backgroundColor: '#faf9ff' },
+  chatText: { color: '#6353f7', fontWeight: '600', fontSize: 15 },
   nextBtn: { backgroundColor: '#6353f7', borderRadius: 10, padding: 16, alignItems: 'center' },
   nextText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
   declineBtn: { backgroundColor: '#fff', borderRadius: 10, padding: 12, alignItems: 'center', marginTop: 8, borderWidth: 1, borderColor: '#ef4444' },
