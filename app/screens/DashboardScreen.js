@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import api from '../utils/api';
+import { slotLabel } from '../utils/slots';
 import { balanceView, paymentLine, pkr } from '../utils/balance';
 
 const LEVEL_COLORS = {
@@ -350,6 +351,9 @@ export default function DashboardScreen({ navigation }) {
             <Text style={styles.bookingDetail}>
               📍 {booking.address}
             </Text>
+            {booking.scheduled_for ? (
+              <Text style={styles.scheduledText}>📅 Waqt: {slotLabel(booking.scheduled_for)}</Text>
+            ) : null}
             {/* Phone is only sent by the server once the job is accepted */}
             {(booking.customer_phone || ['accepted', 'on_the_way', 'arrived', 'in_progress'].includes(booking.status)) && (
               <View style={styles.contactRow}>
@@ -466,6 +470,12 @@ const getStatusColor = (status) => {
 };
 
 const styles = StyleSheet.create({
+  scheduledText: {
+    fontSize: 14,
+    color: '#6353f7',
+    fontWeight: '600',
+    marginBottom: 4,
+  },
   accountBtn: {
     marginHorizontal: 16,
     marginBottom: 16,
