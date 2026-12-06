@@ -72,7 +72,8 @@ export default function CommissionScreen({ navigation }) {
     );
   }
 
-  const owed = data ? Math.max(data.owed, 0) : 0;
+  const owedRaw = data ? Number(data.owed) : 0; // below 0 = Ustad owes the worker
+  const owed = Math.max(owedRaw, 0);
   const limit = data?.limit || 0;
   const hasLimit = limit > 0;
   const ratio = hasLimit ? Math.min(owed / limit, 1) : 0;
@@ -117,7 +118,11 @@ export default function CommissionScreen({ navigation }) {
               <Text style={[styles.owedAmount, { color: owed > 0 ? '#ef4444' : '#10b981' }]}>
                 {rs(owed)}
               </Text>
-              {owed === 0 && <Text style={styles.settledText}>{t('✅ Sab hisaab saaf hai')}</Text>}
+              {owedRaw === 0 && <Text style={styles.settledText}>{t('✅ Sab hisaab saaf hai')}</Text>}
+              {owedRaw < 0 && <Text style={styles.settledText}>{t('Ustad aapko {amount} dega (promo discounts)', { amount: rs(-owedRaw) })}</Text>}
+              {Number(data.credits) > 0 && (
+                <Text style={styles.creditText}>{t('🎁 Promo credits: {amount}', { amount: rs(data.credits) })}</Text>
+              )}
 
               {hasLimit && (
                 <View style={styles.limitWrap}>
@@ -151,7 +156,9 @@ export default function CommissionScreen({ navigation }) {
               data.recentPayments.map((p) => (
                 <View key={p.id} style={styles.row}>
                   <View style={styles.rowMain}>
-                    <Text style={styles.rowTitle}>{t(METHOD_LABELS[p.method] || p.method)}</Text>
+                    <Text style={styles.rowTitle}>
+                      {p.direction === 'out' ? t('Ustad ne aapko diye') : t(METHOD_LABELS[p.method] || p.method)}
+                    </Text>
                     <Text style={styles.rowSub}>
                       {formatDate(p.created_at)}{p.note ? ` · ${p.note}` : ''}
                     </Text>
@@ -174,7 +181,10 @@ export default function CommissionScreen({ navigation }) {
                       {formatDate(j.completed_at)}{j.completed_at ? ' · ' : ''}{t('Job amount')}{' '}{rs(j.amount)}
                     </Text>
                   </View>
-                  <Text style={[styles.rowAmount, { color: '#ef4444' }]}>{rs(j.commission)}</Text>
+                  <View style={{ alignItems: 'flex-end' }}>
+                    <Text style={[styles.rowAmount, { color: '#ef4444' }]}>{rs(j.commission)}</Text>
+                    {Number(j.discount) > 0 ? <Text style={styles.creditSmall}>+{rs(j.discount)} {t('promo')}</Text> : null}
+                  </View>
                 </View>
               ))
             )}
@@ -186,6 +196,8 @@ export default function CommissionScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  creditText: { fontSize: 13, color: '#047857', marginTop: 4 },
+  creditSmall: { fontSize: 11, color: '#047857' },
   container: { flex: 1, backgroundColor: '#f8f9fa' },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   header: {

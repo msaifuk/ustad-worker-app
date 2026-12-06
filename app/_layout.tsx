@@ -3,6 +3,10 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { ActivityIndicator, View } from 'react-native';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { LangGate } from './utils/i18n';
+import { installCrashReporting, ErrorBoundary, setCurrentScreen } from './utils/crash';
+
+// Report crashes to our server (and send any saved from last time).
+installCrashReporting();
 import LoginScreen from './screens/LoginScreen';
 import DashboardScreen from './screens/DashboardScreen';
 import CommissionScreen from './screens/CommissionScreen';
@@ -28,7 +32,15 @@ function AppNavigator() {
   }
 
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
+    <Stack.Navigator
+      screenOptions={{ headerShown: false }}
+      screenListeners={{
+        state: (e) => {
+          const st = e.data && e.data.state;
+          if (st && st.routes) setCurrentScreen(st.routes[st.index].name);
+        },
+      }}
+    >
       {worker ? (
         <>
           <Stack.Screen name="Dashboard" component={DashboardScreen} />
@@ -53,9 +65,11 @@ function AppNavigator() {
 export default function RootLayout() {
   return (
     <LangGate>
-      <AuthProvider>
-        <AppNavigator />
-      </AuthProvider>
+      <ErrorBoundary>
+        <AuthProvider>
+          <AppNavigator />
+        </AuthProvider>
+      </ErrorBoundary>
     </LangGate>
   );
 }

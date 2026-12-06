@@ -165,8 +165,13 @@ export default function BookingDetailScreen({ navigation, route }) {
                 <Text style={[styles.badgeText, { color: statusColor }]}>{t(statusText)}</Text>
               </View>
             </View>
-            <Text style={styles.price}>{pkr(booking.amount)}</Text>
+            <Text style={styles.price}>{pkr(booking.payable ?? booking.amount)}</Text>
             <Text style={styles.muted}>{t('💵 Customer se cash lein')}</Text>
+            {booking.discount > 0 ? (
+              <Text style={styles.promoNote}>
+                {t('🎁 Customer ne promo lagaya: asal qeemat {amount}. Baqi {discount} Ustad aapko dega (commission mein kat jayega).', { amount: pkr(booking.amount), discount: pkr(booking.discount) })}
+              </Text>
+            ) : null}
             {booking.scheduled_for ? (
               <Text style={styles.scheduled}>{t('📅 Waqt:')}{' '}{slotLabel(booking.scheduled_for)}</Text>
             ) : null}
@@ -224,7 +229,10 @@ export default function BookingDetailScreen({ navigation, route }) {
           {booking.earning ? (
             <View style={styles.card}>
               <Text style={styles.cardTitle}>{t('Aapki kamai')}</Text>
-              <View style={styles.moneyRow}><Text style={styles.text}>{t('Customer ne diye')}</Text><Text style={styles.text}>{pkr(booking.amount)}</Text></View>
+              <View style={styles.moneyRow}><Text style={styles.text}>{t('Customer ne diye')}</Text><Text style={styles.text}>{pkr(booking.payable ?? booking.amount)}</Text></View>
+              {booking.earning.discount_credit > 0 ? (
+                <View style={styles.moneyRow}><Text style={styles.text}>{t('Promo (Ustad dega)')}</Text><Text style={styles.text}>+ {pkr(booking.earning.discount_credit)}</Text></View>
+              ) : null}
               <View style={styles.moneyRow}><Text style={styles.text}>{t('Ustad commission')}</Text><Text style={styles.text}>− {pkr(booking.earning.commission)}</Text></View>
               <View style={[styles.moneyRow, styles.moneyTotal]}><Text style={styles.netLabel}>{t('Aapka hissa')}</Text><Text style={styles.netValue}>{pkr(booking.earning.net_amount)}</Text></View>
             </View>
@@ -289,6 +297,7 @@ const styles = StyleSheet.create({
   contactBtn: { flex: 1, backgroundColor: '#6353f7', borderRadius: 8, padding: 12, alignItems: 'center' },
   contactText: { color: '#fff', fontWeight: '600', fontSize: 14 },
   actions: { marginBottom: 12 },
+  promoNote: { fontSize: 13, color: '#047857', marginTop: 6, lineHeight: 18 },
   chatBtn: { borderWidth: 1, borderColor: '#6353f7', borderRadius: 8, padding: 12, alignItems: 'center', marginTop: 10, backgroundColor: '#faf9ff' },
   chatText: { color: '#6353f7', fontWeight: '600', fontSize: 15 },
   nextBtn: { backgroundColor: '#6353f7', borderRadius: 10, padding: 16, alignItems: 'center' },

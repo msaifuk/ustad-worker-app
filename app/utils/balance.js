@@ -17,6 +17,14 @@ export function balanceView(b) {
       note: t('Nai jobs ruki hui hain kyunke baqi raqam {limit} se zyada hai. Ustad ko payment karein, phir jobs dobara milengi.', { limit: pkr(limit) }),
     };
   }
+  if (b.owed < 0) {
+    // Promo discounts made Ustad owe the worker.
+    return {
+      tone: 'ok',
+      headline: t('Ustad aapko {amount} dega', { amount: pkr(-b.owed) }),
+      note: t('Customers ke promo discounts ki raqam. Ustad yeh aapko jald bhej dega.'),
+    };
+  }
   if (owed <= 0) {
     return { tone: 'ok', headline: t('Sab clear hai ✅'), note: t('Aap par Ustad ka koi hissa baqi nahi.') };
   }

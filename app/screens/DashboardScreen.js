@@ -425,8 +425,11 @@ export default function DashboardScreen({ navigation }) {
               </View>
             )}
             <Text style={styles.bookingDetail}>
-              {t('💰 PKR')}{' '}{booking.amount}
+              {t('💰 Cash lein: PKR {amount}', { amount: booking.payable ?? booking.amount })}
             </Text>
+            {Number(booking.discount) > 0 ? (
+              <Text style={styles.promoNote}>{t('🎁 Promo: Rs {discount} Ustad aapko dega', { discount: Number(booking.discount) })}</Text>
+            ) : null}
 
             {/* Action Buttons */}
             {booking.status === 'pending' && (
@@ -869,6 +872,11 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#ef4444',
     fontWeight: '700',
+    marginBottom: 4,
+  },
+  promoNote: {
+    fontSize: 12,
+    color: '#047857',
     marginBottom: 4,
   },
   distanceText: {
