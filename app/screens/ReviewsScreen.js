@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import api from '../utils/api';
 import { slotLabel } from '../utils/slots';
+import { t } from '../utils/i18n';
 
 const ROWS = [
   [5, 'five_star'], [4, 'four_star'], [3, 'three_star'], [2, 'two_star'], [1, 'one_star'],
@@ -51,35 +52,35 @@ export default function ReviewsScreen({ navigation }) {
     >
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backText}>← Back</Text>
+          <Text style={styles.backText}>{t('← Back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.title}>Meri Reviews</Text>
+        <Text style={styles.title}>{t('Meri Reviews')}</Text>
       </View>
 
       {!data ? (
         <View style={styles.errorBox}>
-          <Text style={styles.errorText}>Internet ka masla hai.</Text>
+          <Text style={styles.errorText}>{t('Internet ka masla hai.')}</Text>
           <TouchableOpacity style={styles.retryBtn} onPress={() => { setLoading(true); load(); }}>
-            <Text style={styles.retryText}>Dobara koshish karein</Text>
+            <Text style={styles.retryText}>{t('Dobara koshish karein')}</Text>
           </TouchableOpacity>
         </View>
       ) : (
         <View style={styles.body}>
-          {error ? <Text style={styles.staleText}>Internet ka masla hai. Purani list dikha rahe hain.</Text> : null}
+          {error ? <Text style={styles.staleText}>{t('Internet ka masla hai. Purani list dikha rahe hain.')}</Text> : null}
 
           <View style={styles.card}>
             {total === 0 ? (
               <>
                 <Text style={styles.bigEmpty}>⭐</Text>
-                <Text style={styles.emptyTitle}>Abhi koi rating nahi</Text>
-                <Text style={styles.muted}>Kaam mukammal karne ke baad customers aapko rating denge.</Text>
+                <Text style={styles.emptyTitle}>{t('Abhi koi rating nahi')}</Text>
+                <Text style={styles.muted}>{t('Kaam mukammal karne ke baad customers aapko rating denge.')}</Text>
               </>
             ) : (
               <View style={styles.summary}>
                 <View style={styles.avgBox}>
                   <Text style={styles.avg}>{Number(stats.average_rating).toFixed(1)}</Text>
                   <Stars value={Math.round(Number(stats.average_rating))} size={18} />
-                  <Text style={styles.muted}>{total} ratings</Text>
+                  <Text style={styles.muted}>{t('{n} ratings', { n: total })}</Text>
                 </View>
                 <View style={styles.bars}>
                   {ROWS.map(([n, key]) => (
@@ -97,7 +98,7 @@ export default function ReviewsScreen({ navigation }) {
           </View>
 
           {total > 0 ? (
-            <Text style={styles.tip}>💡 Achhi rating = zyada jobs. Waqt pe pohanchein aur kaam saaf rakhein.</Text>
+            <Text style={styles.tip}>{t('💡 Achhi rating = zyada jobs. Waqt pe pohanchein aur kaam saaf rakhein.')}</Text>
           ) : null}
 
           {data.ratings.map((r) => (
@@ -109,10 +110,10 @@ export default function ReviewsScreen({ navigation }) {
               {r.review ? (
                 <Text style={styles.review}>"{r.review}"</Text>
               ) : r.hidden ? (
-                <Text style={styles.hidden}>Yeh review Ustad ne chhupa di hai.</Text>
+                <Text style={styles.hidden}>{t('Yeh review Ustad ne chhupa di hai.')}</Text>
               ) : null}
               <Text style={styles.meta}>
-                {r.customer_name || 'Customer'}{r.service_name ? `  ·  ${r.service_name}` : ''}
+                {r.customer_name || t('Customer')}{r.service_name ? `  ·  ${r.service_name}` : ''}
               </Text>
             </View>
           ))}

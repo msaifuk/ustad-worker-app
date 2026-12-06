@@ -6,6 +6,7 @@ import {
 } from 'react-native';
 import api from '../utils/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { t } from '../utils/i18n';
 
 const TRADES = [
   'Electrician', 'Plumber', 'Painter', 'Carpenter',
@@ -26,15 +27,15 @@ export default function RegisterScreen({ navigation }) {
 
   const handleRegister = async () => {
     if (!name || !phone || !password || !cnic || !trade || !area) {
-      Alert.alert('Error', 'Please fill all fields');
+      Alert.alert(t('Error'), t('Please fill all fields'));
       return;
     }
     if (password !== confirmPassword) {
-      Alert.alert('Error', 'Passwords do not match');
+      Alert.alert(t('Error'), t('Passwords do not match'));
       return;
     }
     if (cnic.length < 13) {
-      Alert.alert('Error', 'Please enter valid CNIC');
+      Alert.alert(t('Error'), t('Please enter valid CNIC'));
       return;
     }
 
@@ -49,12 +50,12 @@ export default function RegisterScreen({ navigation }) {
       await AsyncStorage.setItem('worker', JSON.stringify(worker));
 
       Alert.alert(
-        '🎉 Registration Successful!',
-        'Aapka account ban gaya! Ab aap login kar sakte hain.',
-        [{ text: 'OK', onPress: () => navigation.navigate('Login') }]
+        t('🎉 Registration Successful!'),
+        t('Aapka account ban gaya! Ab aap login kar sakte hain.'),
+        [{ text: t('OK'), onPress: () => navigation.navigate('Login') }]
       );
     } catch (error) {
-      Alert.alert('Error', error.response?.data?.message || 'Registration failed');
+      Alert.alert(t('Error'), error.response?.data?.message || 'Registration failed');
     } finally {
       setLoading(false);
     }
@@ -68,37 +69,37 @@ export default function RegisterScreen({ navigation }) {
       <ScrollView contentContainerStyle={styles.inner}>
 
         <View style={styles.header}>
-          <Text style={styles.logo}>اُستاد</Text>
-          <Text style={styles.subtitle}>Partner Registration</Text>
-          <Text style={styles.tagline}>Worker account banayein</Text>
+          <Text style={styles.logo}>{t('اُستاد')}</Text>
+          <Text style={styles.subtitle}>{t('Partner Registration')}</Text>
+          <Text style={styles.tagline}>{t('Worker account banayein')}</Text>
         </View>
 
         <View style={styles.form}>
-          <Text style={styles.title}>Register as Worker</Text>
+          <Text style={styles.title}>{t('Register as Worker')}</Text>
 
-          <Text style={styles.label}>Full Name</Text>
+          <Text style={styles.label}>{t('Full Name')}</Text>
           <TextInput
             style={styles.input}
-            placeholder="Apna pura naam likhein"
+            placeholder={t('Apna pura naam likhein')}
             value={name}
             onChangeText={setName}
             placeholderTextColor="#999"
           />
 
-          <Text style={styles.label}>Phone Number</Text>
+          <Text style={styles.label}>{t('Phone Number')}</Text>
           <TextInput
             style={styles.input}
-            placeholder="03XXXXXXXXX"
+            placeholder={t('03XXXXXXXXX')}
             value={phone}
             onChangeText={setPhone}
             keyboardType="phone-pad"
             placeholderTextColor="#999"
           />
 
-          <Text style={styles.label}>CNIC Number</Text>
+          <Text style={styles.label}>{t('CNIC Number')}</Text>
           <TextInput
             style={styles.input}
-            placeholder="XXXXX-XXXXXXX-X"
+            placeholder={t('XXXXX-XXXXXXX-X')}
             value={cnic}
             onChangeText={setCnic}
             keyboardType="numeric"
@@ -106,50 +107,50 @@ export default function RegisterScreen({ navigation }) {
             placeholderTextColor="#999"
           />
 
-          <Text style={styles.label}>Your Trade/Skill</Text>
+          <Text style={styles.label}>{t('Your Trade/Skill')}</Text>
           <View style={styles.tradesGrid}>
-            {TRADES.map((t) => (
+            {TRADES.map((tr) => (
               <TouchableOpacity
-                key={t}
+                key={tr}
                 style={[
                   styles.tradeBtn,
-                  trade === t && styles.tradeBtnSelected
+                  trade === tr && styles.tradeBtnSelected
                 ]}
-                onPress={() => setTrade(t)}
+                onPress={() => setTrade(tr)}
               >
                 <Text style={[
                   styles.tradeBtnText,
-                  trade === t && styles.tradeBtnTextSelected
+                  trade === tr && styles.tradeBtnTextSelected
                 ]}>
-                  {t}
+                  {t(tr)}
                 </Text>
               </TouchableOpacity>
             ))}
           </View>
 
-          <Text style={styles.label}>Your Area/Mohalla</Text>
+          <Text style={styles.label}>{t('Your Area/Mohalla')}</Text>
           <TextInput
             style={styles.input}
-            placeholder="Jis area mein kaam karte hain"
+            placeholder={t('Jis area mein kaam karte hain')}
             value={area}
             onChangeText={setArea}
             placeholderTextColor="#999"
           />
 
-          <Text style={styles.label}>Password</Text>
+          <Text style={styles.label}>{t('Password')}</Text>
           <TextInput
             style={styles.input}
-            placeholder="Password banayein"
+            placeholder={t('Password banayein')}
             value={password}
             onChangeText={setPassword}
             secureTextEntry
             placeholderTextColor="#999"
           />
 
-          <Text style={styles.label}>Confirm Password</Text>
+          <Text style={styles.label}>{t('Confirm Password')}</Text>
           <TextInput
             style={styles.input}
-            placeholder="Password dobara likhein"
+            placeholder={t('Password dobara likhein')}
             value={confirmPassword}
             onChangeText={setConfirmPassword}
             secureTextEntry
@@ -164,17 +165,17 @@ export default function RegisterScreen({ navigation }) {
             {loading ? (
               <ActivityIndicator color="#fff" />
             ) : (
-              <Text style={styles.buttonText}>Register</Text>
+              <Text style={styles.buttonText}>{t('Register')}</Text>
             )}
           </TouchableOpacity>
 
           {/* Required for the app stores: link to the public policy pages */}
           <Text style={styles.legalText}>
-            Register kar ke aap Ustad ki{' '}
-            <Text style={styles.legalLink} onPress={() => Linking.openURL(`${SITE}/terms`)}>Terms</Text>
-            {' '}aur{' '}
-            <Text style={styles.legalLink} onPress={() => Linking.openURL(`${SITE}/privacy`)}>Privacy Policy</Text>
-            {' '}se ittefaq karte hain.
+            {t('Register kar ke aap Ustad ki')}{' '}
+            <Text style={styles.legalLink} onPress={() => Linking.openURL(`${SITE}/terms`)}>{t('Terms')}</Text>
+            {' '}{t('aur')}{' '}
+            <Text style={styles.legalLink} onPress={() => Linking.openURL(`${SITE}/privacy`)}>{t('Privacy Policy')}</Text>
+            {' '}{t('se ittefaq karte hain.')}
           </Text>
 
           <TouchableOpacity
@@ -182,7 +183,7 @@ export default function RegisterScreen({ navigation }) {
             onPress={() => navigation.navigate('Login')}
           >
             <Text style={styles.linkText}>
-              Account hai? <Text style={styles.linkBold}>Login karein</Text>
+              {t('Account hai?')}{' '}<Text style={styles.linkBold}>{t('Login karein')}</Text>
             </Text>
           </TouchableOpacity>
 

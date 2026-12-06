@@ -3,6 +3,7 @@ import { Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import api, { setUnauthorizedHandler } from '../utils/api';
 import { registerForPush, unregisterPush } from '../utils/notifications';
+import { t } from '../utils/i18n';
 
 const AuthContext = createContext();
 
@@ -23,7 +24,7 @@ export const AuthProvider = ({ children }) => {
       await AsyncStorage.removeItem('wtoken');
       await AsyncStorage.removeItem('worker');
       setWorker(null);
-      Alert.alert('Session expired', 'Please log in again.');
+      Alert.alert(t('Session expired'), t('Please log in again.'));
     });
     return () => setUnauthorizedHandler(null);
   }, []);

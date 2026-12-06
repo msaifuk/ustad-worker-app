@@ -6,6 +6,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import * as ImagePicker from 'expo-image-picker';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import api from '../utils/api';
+import { t } from '../utils/i18n';
 
 // Workers upload their CNIC (front and back) and a selfie so Ustad can check
 // who they are before they get jobs. Photos are shrunk on the phone before upload.
@@ -37,7 +38,7 @@ export default function DocumentsScreen({ navigation }) {
         ? await ImagePicker.requestCameraPermissionsAsync()
         : await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (!perm.granted) {
-        Alert.alert('Ijazat chahiye', fromCamera ? 'Camera ki ijazat dein.' : 'Photos ki ijazat dein.');
+        Alert.alert(t('Ijazat chahiye'), fromCamera ? 'Camera ki ijazat dein.' : 'Photos ki ijazat dein.');
         return;
       }
       const options = { mediaTypes: ['images'], quality: 1, allowsEditing: kind !== 'selfie' };
@@ -58,7 +59,7 @@ export default function DocumentsScreen({ navigation }) {
       setPreviews((p) => ({ ...p, [kind]: small.uri }));
       await load();
     } catch (error) {
-      Alert.alert('Upload nahi hua', error.response?.data?.message || 'Internet check kar ke dobara koshish karein.');
+      Alert.alert(t('Upload nahi hua'), error.response?.data?.message || 'Internet check kar ke dobara koshish karein.');
     } finally {
       setBusy(null);
     }
@@ -70,9 +71,9 @@ export default function DocumentsScreen({ navigation }) {
     <View style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
-          <Text style={styles.backText}>‹ Back</Text>
+          <Text style={styles.backText}>{t('‹ Back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Pehchan (ID)</Text>
+        <Text style={styles.headerTitle}>{t('Pehchan (ID)')}</Text>
         <View style={styles.backBtn} />
       </View>
 
@@ -82,45 +83,45 @@ export default function DocumentsScreen({ navigation }) {
         <ScrollView contentContainerStyle={styles.content}>
           {status.verified ? (
             <View style={[styles.banner, styles.bannerOk]}>
-              <Text style={styles.bannerTitle}>✅ Aap verified hain</Text>
-              <Text style={styles.bannerText}>Documents badalne hon to Ustad support se rabta karein.</Text>
+              <Text style={styles.bannerTitle}>{t('✅ Aap verified hain')}</Text>
+              <Text style={styles.bannerText}>{t('Documents badalne hon to Ustad support se rabta karein.')}</Text>
             </View>
           ) : status.complete ? (
             <View style={[styles.banner, styles.bannerWait]}>
-              <Text style={styles.bannerTitle}>⏳ Documents mil gaye</Text>
-              <Text style={styles.bannerText}>Ustad team check kar rahi hai. Approve hote hi aapko notification milegi.</Text>
+              <Text style={styles.bannerTitle}>{t('⏳ Documents mil gaye')}</Text>
+              <Text style={styles.bannerText}>{t('Ustad team check kar rahi hai. Approve hote hi aapko notification milegi.')}</Text>
             </View>
           ) : (
             <View style={[styles.banner, styles.bannerInfo]}>
-              <Text style={styles.bannerTitle}>Jobs ke liye 3 photos zaroori hain</Text>
-              <Text style={styles.bannerText}>Ye sirf Ustad admin dekh sakte hain. Customers ko kabhi nahi dikhaye jate.</Text>
+              <Text style={styles.bannerTitle}>{t('Jobs ke liye 3 photos zaroori hain')}</Text>
+              <Text style={styles.bannerText}>{t('Ye sirf Ustad admin dekh sakte hain. Customers ko kabhi nahi dikhaye jate.')}</Text>
             </View>
           )}
-          {status.failed && <Text style={styles.error}>Status load nahi hua. Internet check karein.</Text>}
+          {status.failed && <Text style={styles.error}>{t('Status load nahi hua. Internet check karein.')}</Text>}
 
           {DOCS.map((d) => (
             <View key={d.kind} style={styles.card}>
               <View style={styles.cardHead}>
-                <Text style={styles.cardTitle}>{d.title}</Text>
+                <Text style={styles.cardTitle}>{t(d.title)}</Text>
                 <Text style={uploaded(d.kind) ? styles.done : styles.missing}>
-                  {uploaded(d.kind) ? '✅ Upload ho gaya' : 'Baqi hai'}
+                  {uploaded(d.kind) ? t('✅ Upload ho gaya') : t('Baqi hai')}
                 </Text>
               </View>
-              <Text style={styles.hint}>{d.hint}</Text>
+              <Text style={styles.hint}>{t(d.hint)}</Text>
               {previews[d.kind] ? <Image source={{ uri: previews[d.kind] }} style={styles.preview} resizeMode="cover" /> : null}
               {!status.verified && (
                 busy === d.kind ? (
                   <View style={styles.uploading}>
                     <ActivityIndicator color="#6353f7" />
-                    <Text style={styles.uploadingText}>Upload ho raha hai…</Text>
+                    <Text style={styles.uploadingText}>{t('Upload ho raha hai…')}</Text>
                   </View>
                 ) : (
                   <View style={styles.row}>
                     <TouchableOpacity style={styles.primaryBtn} disabled={!!busy} onPress={() => pick(d.kind, true)}>
-                      <Text style={styles.primaryText}>📷 Photo lein</Text>
+                      <Text style={styles.primaryText}>{t('📷 Photo lein')}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity style={styles.ghostBtn} disabled={!!busy} onPress={() => pick(d.kind, false)}>
-                      <Text style={styles.ghostText}>🖼️ Gallery</Text>
+                      <Text style={styles.ghostText}>{t('🖼️ Gallery')}</Text>
                     </TouchableOpacity>
                   </View>
                 )

@@ -2,6 +2,7 @@ import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { ActivityIndicator, View } from 'react-native';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { LangGate } from './utils/i18n';
 import LoginScreen from './screens/LoginScreen';
 import DashboardScreen from './screens/DashboardScreen';
 import CommissionScreen from './screens/CommissionScreen';
@@ -51,8 +52,10 @@ function AppNavigator() {
 
 export default function RootLayout() {
   return (
-    <AuthProvider>
-      <AppNavigator />
-    </AuthProvider>
+    <LangGate>
+      <AuthProvider>
+        <AppNavigator />
+      </AuthProvider>
+    </LangGate>
   );
 }

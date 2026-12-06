@@ -5,6 +5,8 @@ import {
   KeyboardAvoidingView, Platform
 } from 'react-native';
 import { useAuth } from '../context/AuthContext';
+import { t } from '../utils/i18n';
+import LanguagePicker from '../utils/LanguagePicker';
 
 export default function LoginScreen({ navigation }) {
   const [phone, setPhone] = useState('');
@@ -14,14 +16,14 @@ export default function LoginScreen({ navigation }) {
 
   const handleLogin = async () => {
     if (!phone || !password) {
-      Alert.alert('Error', 'Please fill all fields');
+      Alert.alert(t('Error'), t('Please fill all fields'));
       return;
     }
     setLoading(true);
     const result = await login(phone, password);
     setLoading(false);
     if (!result.success) {
-      Alert.alert('Error', result.message);
+      Alert.alert(t('Error'), result.message);
     }
   };
 
@@ -32,18 +34,22 @@ export default function LoginScreen({ navigation }) {
     >
       <View style={styles.inner}>
 
+        <View style={styles.langRow}>
+          <LanguagePicker />
+        </View>
+
         <View style={styles.header}>
-          <Text style={styles.logo}>اُستاد</Text>
-          <Text style={styles.subtitle}>Partner App</Text>
-          <Text style={styles.tagline}>Worker login karein</Text>
+          <Text style={styles.logo}>{t('اُستاد')}</Text>
+          <Text style={styles.subtitle}>{t('Partner App')}</Text>
+          <Text style={styles.tagline}>{t('Worker login karein')}</Text>
         </View>
 
         <View style={styles.form}>
-          <Text style={styles.title}>Worker Login</Text>
+          <Text style={styles.title}>{t('Worker Login')}</Text>
 
           <TextInput
             style={styles.input}
-            placeholder="Phone Number (03XXXXXXXXX)"
+            placeholder={t('Phone Number (03XXXXXXXXX)')}
             value={phone}
             onChangeText={setPhone}
             keyboardType="phone-pad"
@@ -52,7 +58,7 @@ export default function LoginScreen({ navigation }) {
 
           <TextInput
             style={styles.input}
-            placeholder="Password"
+            placeholder={t('Password')}
             value={password}
             onChangeText={setPassword}
             secureTextEntry
@@ -67,7 +73,7 @@ export default function LoginScreen({ navigation }) {
             {loading ? (
               <ActivityIndicator color="#fff" />
             ) : (
-              <Text style={styles.buttonText}>Login</Text>
+              <Text style={styles.buttonText}>{t('Login')}</Text>
             )}
           </TouchableOpacity>
 
@@ -75,7 +81,7 @@ export default function LoginScreen({ navigation }) {
             style={styles.forgotButton}
             onPress={() => navigation.navigate('ForgotPassword')}
           >
-            <Text style={styles.forgotText}>Password bhool gaye?</Text>
+            <Text style={styles.forgotText}>{t('Password bhool gaye?')}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -83,7 +89,7 @@ export default function LoginScreen({ navigation }) {
             onPress={() => navigation.navigate('Register')}
           >
             <Text style={styles.registerText}>
-              Naye worker hain? <Text style={styles.registerBold}>Register karein</Text>
+              {t('Naye worker hain?')}{' '}<Text style={styles.registerBold}>{t('Register karein')}</Text>
             </Text>
           </TouchableOpacity>
         </View>
@@ -94,6 +100,9 @@ export default function LoginScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  langRow: {
+    marginBottom: 20,
+  },
   forgotButton: {
     alignItems: 'center',
     marginTop: 14,

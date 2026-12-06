@@ -4,6 +4,7 @@ import {
   StyleSheet, ActivityIndicator, RefreshControl
 } from 'react-native';
 import api from '../utils/api';
+import { t } from '../utils/i18n';
 
 const rs = (n) => 'Rs ' + Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
 
@@ -34,7 +35,7 @@ export default function CommissionScreen({ navigation }) {
       setData(res.data);
       setError(null);
     } catch (err) {
-      setError(err.response?.data?.message || 'Could not load your commission. Pull down to try again.');
+      setError(err.response?.data?.message || t('Could not load your commission. Pull down to try again.'));
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -53,9 +54,9 @@ export default function CommissionScreen({ navigation }) {
   const header = (
     <View style={styles.header}>
       <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
-        <Text style={styles.backText}>‹ Back</Text>
+        <Text style={styles.backText}>{t('‹ Back')}</Text>
       </TouchableOpacity>
-      <Text style={styles.headerTitle}>Commission</Text>
+      <Text style={styles.headerTitle}>{t('Commission')}</Text>
       <View style={styles.backBtn} />
     </View>
   );
@@ -95,9 +96,9 @@ export default function CommissionScreen({ navigation }) {
           <>
             {data.blocked && (
               <View style={styles.blockedBox}>
-                <Text style={styles.blockedTitle}>⛔ Nayi jobs band hain</Text>
+                <Text style={styles.blockedTitle}>{t('⛔ Nayi jobs band hain')}</Text>
                 <Text style={styles.blockedText}>
-                  Aap par {rs(owed)} commission baqi hai. Ustad ko payment dein taake jobs dobara milna shuru ho jayein.
+                  {t('Aap par {amount} commission baqi hai. Ustad ko payment dein taake jobs dobara milna shuru ho jayein.', { amount: rs(owed) })}
                 </Text>
               </View>
             )}
@@ -105,18 +106,18 @@ export default function CommissionScreen({ navigation }) {
             {nearLimit && (
               <View style={styles.warnBox}>
                 <Text style={styles.warnText}>
-                  ⚠️ Aap limit ke qareeb hain. Jobs band hone se pehle commission ada karein.
+                  {t('⚠️ Aap limit ke qareeb hain. Jobs band hone se pehle commission ada karein.')}
                 </Text>
               </View>
             )}
 
             {/* Balance */}
             <View style={styles.card}>
-              <Text style={styles.cardLabel}>Aap par baqi (Owed)</Text>
+              <Text style={styles.cardLabel}>{t('Aap par baqi (Owed)')}</Text>
               <Text style={[styles.owedAmount, { color: owed > 0 ? '#ef4444' : '#10b981' }]}>
                 {rs(owed)}
               </Text>
-              {owed === 0 && <Text style={styles.settledText}>✅ Sab hisaab saaf hai</Text>}
+              {owed === 0 && <Text style={styles.settledText}>{t('✅ Sab hisaab saaf hai')}</Text>}
 
               {hasLimit && (
                 <View style={styles.limitWrap}>
@@ -124,7 +125,7 @@ export default function CommissionScreen({ navigation }) {
                     <View style={[styles.barFill, { width: `${ratio * 100}%`, backgroundColor: barColor }]} />
                   </View>
                   <Text style={styles.limitText}>
-                    {rs(owed)} of {rs(limit)} limit
+                    {t('{owed} of {limit} limit', { owed: rs(owed), limit: rs(limit) })}
                   </Text>
                 </View>
               )}
@@ -132,25 +133,25 @@ export default function CommissionScreen({ navigation }) {
               <View style={styles.statsRow}>
                 <View style={styles.statItem}>
                   <Text style={styles.statAmount}>{rs(data.earned)}</Text>
-                  <Text style={styles.statLabel}>Total commission</Text>
+                  <Text style={styles.statLabel}>{t('Total commission')}</Text>
                 </View>
                 <View style={styles.statDivider} />
                 <View style={styles.statItem}>
                   <Text style={[styles.statAmount, { color: '#10b981' }]}>{rs(data.paid)}</Text>
-                  <Text style={styles.statLabel}>Ada kiya</Text>
+                  <Text style={styles.statLabel}>{t('Ada kiya')}</Text>
                 </View>
               </View>
             </View>
 
             {/* Recent payments */}
-            <Text style={styles.sectionTitle}>💸 Recent payments</Text>
+            <Text style={styles.sectionTitle}>{t('💸 Recent payments')}</Text>
             {data.recentPayments.length === 0 ? (
-              <Text style={styles.emptyText}>Abhi tak koi payment record nahi hui</Text>
+              <Text style={styles.emptyText}>{t('Abhi tak koi payment record nahi hui')}</Text>
             ) : (
               data.recentPayments.map((p) => (
                 <View key={p.id} style={styles.row}>
                   <View style={styles.rowMain}>
-                    <Text style={styles.rowTitle}>{METHOD_LABELS[p.method] || p.method}</Text>
+                    <Text style={styles.rowTitle}>{t(METHOD_LABELS[p.method] || p.method)}</Text>
                     <Text style={styles.rowSub}>
                       {formatDate(p.created_at)}{p.note ? ` · ${p.note}` : ''}
                     </Text>
@@ -161,16 +162,16 @@ export default function CommissionScreen({ navigation }) {
             )}
 
             {/* Recent jobs */}
-            <Text style={styles.sectionTitle}>🧰 Recent jobs</Text>
+            <Text style={styles.sectionTitle}>{t('🧰 Recent jobs')}</Text>
             {data.recentJobs.length === 0 ? (
-              <Text style={styles.emptyText}>Abhi tak koi complete job nahi hai</Text>
+              <Text style={styles.emptyText}>{t('Abhi tak koi complete job nahi hai')}</Text>
             ) : (
               data.recentJobs.map((j) => (
                 <View key={j.booking_id} style={styles.row}>
                   <View style={styles.rowMain}>
-                    <Text style={styles.rowTitle}>Job #{j.booking_id}</Text>
+                    <Text style={styles.rowTitle}>{t('Job #')}{j.booking_id}</Text>
                     <Text style={styles.rowSub}>
-                      {formatDate(j.completed_at)}{j.completed_at ? ' · ' : ''}Job amount {rs(j.amount)}
+                      {formatDate(j.completed_at)}{j.completed_at ? ' · ' : ''}{t('Job amount')}{' '}{rs(j.amount)}
                     </Text>
                   </View>
                   <Text style={[styles.rowAmount, { color: '#ef4444' }]}>{rs(j.commission)}</Text>

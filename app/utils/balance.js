@@ -1,3 +1,4 @@
+import { t } from './i18n';
 // Turns the server's /commission/me answer into what the worker sees.
 // Kept free of React so it can be tested on its own.
 
@@ -12,25 +13,24 @@ export function balanceView(b) {
   if (b.blocked) {
     return {
       tone: 'danger',
-      headline: `${pkr(owed)} baqi hai`,
-      note: `Nai jobs ruki hui hain kyunke baqi raqam ${pkr(limit)} se zyada hai. ` +
-            'Ustad ko payment karein, phir jobs dobara milengi.',
+      headline: t('{amount} baqi hai', { amount: pkr(owed) }),
+      note: t('Nai jobs ruki hui hain kyunke baqi raqam {limit} se zyada hai. Ustad ko payment karein, phir jobs dobara milengi.', { limit: pkr(limit) }),
     };
   }
   if (owed <= 0) {
-    return { tone: 'ok', headline: 'Sab clear hai ✅', note: 'Aap par Ustad ka koi hissa baqi nahi.' };
+    return { tone: 'ok', headline: t('Sab clear hai ✅'), note: t('Aap par Ustad ka koi hissa baqi nahi.') };
   }
   if (limit > 0 && owed >= limit * 0.75) {
     return {
       tone: 'warn',
-      headline: `${pkr(owed)} baqi hai`,
-      note: `${pkr(limit)} tak pohanchne par nai jobs ruk jayengi. Jaldi payment kar dein.`,
+      headline: t('{amount} baqi hai', { amount: pkr(owed) }),
+      note: t('{limit} tak pohanchne par nai jobs ruk jayengi. Jaldi payment kar dein.', { limit: pkr(limit) }),
     };
   }
   return {
     tone: 'normal',
-    headline: `${pkr(owed)} baqi hai`,
-    note: 'Yeh har job par Ustad ka hissa (commission) hai. Ustad ko payment karte rahein.',
+    headline: t('{amount} baqi hai', { amount: pkr(owed) }),
+    note: t('Yeh har job par Ustad ka hissa (commission) hai. Ustad ko payment karte rahein.'),
   };
 }
 
@@ -39,5 +39,5 @@ const METHOD_NAMES = { cash: 'Cash', jazzcash: 'JazzCash', easypaisa: 'Easypaisa
 export function paymentLine(p) {
   const d = new Date(p.created_at);
   const date = isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-  return `${date} · ${pkr(p.amount)} · ${METHOD_NAMES[p.method] || p.method || ''}`.replace(/^ · /, '');
+  return `${date} · ${pkr(p.amount)} · ${t(METHOD_NAMES[p.method] || p.method || '')}`.replace(/^ · /, '');
 }

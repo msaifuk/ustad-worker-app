@@ -9,6 +9,13 @@ import { slotLabel } from '../utils/slots';
 import { balanceView, paymentLine, pkr } from '../utils/balance';
 import { useOpenBookingFromNotification } from '../utils/openFromNotification';
 import { currentLocation, hasLocationPermission, useShareLocation } from '../utils/location';
+import { t } from '../utils/i18n';
+
+// Short status words on job cards (translated where shown).
+const STATUS_BADGE = {
+  pending: 'NAYI JOB', accepted: 'ACCEPTED', on_the_way: 'RASTE MEIN', arrived: 'POHANCH GAYE',
+  in_progress: 'KAAM JARI', completed: 'MUKAMMAL', cancelled: 'CANCELLED',
+};
 
 const LEVEL_COLORS = {
   'Hunarmand': '#6b7280',
@@ -71,7 +78,7 @@ export default function DashboardScreen({ navigation }) {
     } catch (error) {
       const data = error.response?.data;
       if (error.response?.status === 403 && String(data?.code || '').startsWith('ACCOUNT_')) {
-        setBlocked(data.message || 'Your account is not active. Please contact Ustad support.');
+        setBlocked(data.message || t('Your account is not active. Please contact Ustad support.'));
         setIsOnline(false);
         setBookings([]);
       } else {
@@ -93,15 +100,15 @@ export default function DashboardScreen({ navigation }) {
       if (response.data.is_online && !loc) {
         setNoLocation(true);
         Alert.alert(
-          'Location band hai',
-          'Aap online hain, lekin location ke baghair aapko qareeb ki jobs kam milengi. Settings mein Ustad Partner ko Location ki ijazat dein aur GPS on karein.'
+          t('Location band hai'),
+          t('Aap online hain, lekin location ke baghair aapko qareeb ki jobs kam milengi. Settings mein Ustad Partner ko Location ki ijazat dein aur GPS on karein.')
         );
       } else {
         if (loc) setNoLocation(false);
-        Alert.alert('Status', response.data.message);
+        Alert.alert(t('Status'), response.data.message);
       }
     } catch (error) {
-      Alert.alert('Error', error.response?.data?.message || 'Could not update status');
+      Alert.alert(t('Error'), error.response?.data?.message || 'Could not update status');
     } finally {
       setTogglingOnline(false);
     }
@@ -110,29 +117,29 @@ export default function DashboardScreen({ navigation }) {
   const updateBookingStatus = async (bookingId, status) => {
     try {
       await api.put(`/bookings/${bookingId}/status`, { status });
-      Alert.alert('✅ Updated!', `Booking ${status}!`);
+      Alert.alert(t('✅ Updated!'), t('Booking {status}!', { status }));
       fetchData();
     } catch (error) {
-      Alert.alert('Error', error.response?.data?.message || 'Could not update booking');
+      Alert.alert(t('Error'), error.response?.data?.message || 'Could not update booking');
     }
   };
 
   const declineBooking = (booking) => {
     Alert.alert(
-      'Decline this job?',
-      'Yeh job kisi aur worker ko de di jayegi.',
+      t('Decline this job?'),
+      t('Yeh job kisi aur worker ko de di jayegi.'),
       [
-        { text: 'No', style: 'cancel' },
+        { text: t('No'), style: 'cancel' },
         {
-          text: 'Yes, decline',
+          text: t('Yes, decline'),
           style: 'destructive',
           onPress: async () => {
             try {
               const res = await api.put(`/bookings/${booking.id}/decline`);
-              Alert.alert('Done', res.data.message);
+              Alert.alert(t('Done'), res.data.message);
               fetchData();
             } catch (error) {
-              Alert.alert('Error', error.response?.data?.message || 'Could not decline the job');
+              Alert.alert(t('Error'), error.response?.data?.message || 'Could not decline the job');
             }
           },
         },
@@ -149,7 +156,7 @@ export default function DashboardScreen({ navigation }) {
     return (
       <View style={styles.loadingContainer}>
         <ActivityIndicator size="large" color="#6353f7" />
-        <Text style={styles.loadingText}>Loading...</Text>
+        <Text style={styles.loadingText}>{t('Loading...')}</Text>
       </View>
     );
   }
@@ -172,16 +179,16 @@ export default function DashboardScreen({ navigation }) {
           <Text style={styles.workerTrade}>{worker?.trade}</Text>
         </View>
         <TouchableOpacity onPress={logout} style={styles.logoutBtn}>
-          <Text style={styles.logoutText}>Logout</Text>
+          <Text style={styles.logoutText}>{t('Logout')}</Text>
         </TouchableOpacity>
       </View>
 
       {/* Account suspended or banned */}
       {blocked && (
         <View style={styles.blockedBox}>
-          <Text style={styles.blockedTitle}>⛔ Aapka account active nahi hai</Text>
+          <Text style={styles.blockedTitle}>{t('⛔ Aapka account active nahi hai')}</Text>
           <Text style={styles.blockedText}>{blocked}</Text>
-          <Text style={styles.blockedText}>Madad ke liye Ustad support se rabta karein.</Text>
+          <Text style={styles.blockedText}>{t('Madad ke liye Ustad support se rabta karein.')}</Text>
         </View>
       )}
 
@@ -189,10 +196,10 @@ export default function DashboardScreen({ navigation }) {
       {!blocked && profile?.worker?.is_verified === false && (
         <View style={styles.pendingBox}>
           <Text style={styles.pendingText}>
-            ⏳ Aapka account approval ke intezar mein hai. Verify hone ke baad hi aapko jobs milengi.
+            {t('⏳ Aapka account approval ke intezar mein hai. Verify hone ke baad hi aapko jobs milengi.')}
           </Text>
           <TouchableOpacity style={styles.docsBtn} onPress={() => navigation.navigate('Documents')}>
-            <Text style={styles.docsBtnText}>📷 CNIC aur selfie upload karein</Text>
+            <Text style={styles.docsBtnText}>{t('📷 CNIC aur selfie upload karein')}</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -200,9 +207,9 @@ export default function DashboardScreen({ navigation }) {
       {/* New jobs paused because too much commission is unpaid */}
       {!blocked && balance?.blocked && (
         <View style={styles.blockedBox}>
-          <Text style={styles.blockedTitle}>⚠️ Nai jobs ruki hui hain</Text>
+          <Text style={styles.blockedTitle}>{t('⚠️ Nai jobs ruki hui hain')}</Text>
           <Text style={styles.blockedText}>
-            Aap par {pkr(balance.owed)} baqi hain. Ustad ko payment karein, phir jobs dobara milengi.
+            {t('Aap par {amount} baqi hain. Ustad ko payment karein, phir jobs dobara milengi.', { amount: pkr(balance.owed) })}
           </Text>
         </View>
       )}
@@ -220,7 +227,7 @@ export default function DashboardScreen({ navigation }) {
           <>
             <Text style={styles.onlineIcon}>{isOnline ? '🟢' : '🔴'}</Text>
             <Text style={styles.onlineText}>
-              {isOnline ? 'Aap Online Hain — Tap to go Offline' : 'Aap Offline Hain — Tap to go Online'}
+              {isOnline ? t('Aap Online Hain — Tap to go Offline') : t('Aap Offline Hain — Tap to go Online')}
             </Text>
           </>
         )}
@@ -234,7 +241,7 @@ export default function DashboardScreen({ navigation }) {
           else Linking.openSettings().catch(() => {});
         }}>
           <Text style={styles.locationWarnText}>
-            📍 Location band hai — qareeb ki jobs nahi milengi. Yahan tap karke Location ki ijazat dein.
+            {t('📍 Location band hai — qareeb ki jobs nahi milengi. Yahan tap karke Location ki ijazat dein.')}
           </Text>
         </TouchableOpacity>
       )}
@@ -244,14 +251,14 @@ export default function DashboardScreen({ navigation }) {
         <View style={[styles.levelCard, { borderLeftColor: levelColor }]}>
           <View style={styles.levelHeader}>
             <View>
-              <Text style={styles.levelLabel}>Aapka Level</Text>
+              <Text style={styles.levelLabel}>{t('Aapka Level')}</Text>
               <Text style={[styles.levelName, { color: levelColor }]}>
                 {currentLevel}
               </Text>
             </View>
             <View style={styles.levelJobsContainer}>
               <Text style={styles.levelJobs}>{levelProgress.currentJobs}</Text>
-              <Text style={styles.levelJobsLabel}>Total Jobs</Text>
+              <Text style={styles.levelJobsLabel}>{t('Total Jobs')}</Text>
             </View>
           </View>
 
@@ -271,14 +278,14 @@ export default function DashboardScreen({ navigation }) {
                 {levelProgress.message}
               </Text>
               <Text style={styles.commissionText}>
-                💰 Aapki commission: {levelProgress.commission}%
+                {t('💰 Aapki commission:')}{' '}{levelProgress.commission}%
               </Text>
             </>
           )}
 
           {!levelProgress.nextLevel && (
             <Text style={styles.legendText}>
-              🏆 Aap Legend hain! Pakistan ke best workers mein se ek!
+              {t('🏆 Aap Legend hain! Pakistan ke best workers mein se ek!')}
             </Text>
           )}
         </View>
@@ -287,31 +294,31 @@ export default function DashboardScreen({ navigation }) {
       {/* Earnings */}
       {earnings && (
         <View style={styles.earningsCard}>
-          <Text style={styles.cardTitle}>💰 Kamai</Text>
+          <Text style={styles.cardTitle}>{t('💰 Kamai')}</Text>
           <View style={styles.earningsGrid}>
             <View style={styles.earningItem}>
               <Text style={styles.earningAmount}>
-                PKR {Math.round(earnings.today)}
+                {t('PKR')}{' '}{Math.round(earnings.today)}
               </Text>
-              <Text style={styles.earningLabel}>Aaj</Text>
+              <Text style={styles.earningLabel}>{t('Aaj')}</Text>
             </View>
             <View style={styles.earningItem}>
               <Text style={styles.earningAmount}>
-                PKR {Math.round(earnings.this_week)}
+                {t('PKR')}{' '}{Math.round(earnings.this_week)}
               </Text>
-              <Text style={styles.earningLabel}>Is Hafte</Text>
+              <Text style={styles.earningLabel}>{t('Is Hafte')}</Text>
             </View>
             <View style={styles.earningItem}>
               <Text style={styles.earningAmount}>
-                PKR {Math.round(earnings.this_month)}
+                {t('PKR')}{' '}{Math.round(earnings.this_month)}
               </Text>
-              <Text style={styles.earningLabel}>Is Mahine</Text>
+              <Text style={styles.earningLabel}>{t('Is Mahine')}</Text>
             </View>
             <View style={styles.earningItem}>
               <Text style={[styles.earningAmount, { color: '#ef4444' }]}>
-                PKR {Math.round(earnings.pending_payment)}
+                {t('PKR')}{' '}{Math.round(earnings.pending_payment)}
               </Text>
-              <Text style={styles.earningLabel}>Pending</Text>
+              <Text style={styles.earningLabel}>{t('Pending')}</Text>
             </View>
           </View>
         </View>
@@ -324,47 +331,47 @@ export default function DashboardScreen({ navigation }) {
         const toneColor = { ok: '#10b981', normal: '#1a1a2e', warn: '#b45309', danger: '#ef4444' }[view.tone];
         return (
           <View style={styles.balanceCard}>
-            <Text style={[styles.cardTitle, { marginBottom: 4 }]}>💵 Ustad ka hissa</Text>
+            <Text style={[styles.cardTitle, { marginBottom: 4 }]}>{t('💵 Ustad ka hissa')}</Text>
             <Text style={[styles.balanceHeadline, { color: toneColor }]}>{view.headline}</Text>
             <Text style={[styles.balanceNote, view.tone === 'warn' && { color: '#b45309' },
               view.tone === 'danger' && { color: '#b91c1c' }]}>
               {view.note}
             </Text>
             <Text style={styles.balanceTotals}>
-              Kul commission: {pkr(balance.earned)} · Ada kiya: {pkr(balance.paid)}
+              {t('Kul commission: {earned} · Ada kiya: {paid}', { earned: pkr(balance.earned), paid: pkr(balance.paid) })}
             </Text>
             {Array.isArray(balance.recentPayments) && balance.recentPayments.length > 0 && (
               <View style={styles.balancePayments}>
-                <Text style={styles.balancePaymentsTitle}>Pichli payments</Text>
+                <Text style={styles.balancePaymentsTitle}>{t('Pichli payments')}</Text>
                 {balance.recentPayments.slice(0, 3).map((p) => (
                   <Text key={p.id} style={styles.balancePaymentLine}>{paymentLine(p)}</Text>
                 ))}
               </View>
             )}
             <TouchableOpacity style={styles.balanceDetailsBtn} onPress={() => navigation.navigate('Commission')}>
-              <Text style={styles.balanceDetailsText}>Poori tafseel dekhein ›</Text>
+              <Text style={styles.balanceDetailsText}>{t('Poori tafseel dekhein ›')}</Text>
             </TouchableOpacity>
           </View>
         );
       })()}
 
       <TouchableOpacity style={styles.accountBtn} onPress={() => navigation.navigate('Reviews')}>
-        <Text style={styles.accountText}>⭐ Meri reviews aur rating</Text>
+        <Text style={styles.accountText}>{t('⭐ Meri reviews aur rating')}</Text>
       </TouchableOpacity>
 
       <TouchableOpacity style={styles.accountBtn} onPress={() => navigation.navigate('Account')}>
-        <Text style={styles.accountText}>👤 Account, password aur madad</Text>
+        <Text style={styles.accountText}>{t('👤 Account, password aur madad')}</Text>
       </TouchableOpacity>
 
       {/* Active Bookings */}
-      <Text style={styles.sectionTitle}>📋 Bookings</Text>
+      <Text style={styles.sectionTitle}>{t('📋 Bookings')}</Text>
 
       {bookings.length === 0 ? (
         <View style={styles.emptyContainer}>
           <Text style={styles.emptyIcon}>📭</Text>
-          <Text style={styles.emptyText}>Abhi koi booking nahi hai</Text>
+          <Text style={styles.emptyText}>{t('Abhi koi booking nahi hai')}</Text>
           <Text style={styles.emptySubtext}>
-            Online rahein — bookings ayengi!
+            {t('Online rahein — bookings ayengi!')}
           </Text>
         </View>
       ) : (
@@ -382,7 +389,7 @@ export default function DashboardScreen({ navigation }) {
                   styles.statusText,
                   { color: getStatusColor(booking.status) }
                 ]}>
-                  {booking.status.toUpperCase()}
+                  {t(STATUS_BADGE[booking.status] || booking.status.toUpperCase())}
                 </Text>
               </View>
             </View>
@@ -395,30 +402,30 @@ export default function DashboardScreen({ navigation }) {
             </Text>
             {booking.unread_messages > 0 ? (
               <TouchableOpacity onPress={() => navigation.navigate('Chat', { id: booking.id, name: booking.customer_name })}>
-                <Text style={styles.unreadText}>💬 {booking.unread_messages} naya message — parhein</Text>
+                <Text style={styles.unreadText}>{t('💬 {n} naya message — parhein', { n: booking.unread_messages })}</Text>
               </TouchableOpacity>
             ) : null}
             {booking.distance_km != null ? (
-              <Text style={styles.distanceText}>📏 Aap se {booking.distance_km} km door</Text>
+              <Text style={styles.distanceText}>{t('📏 Aap se {km} km door', { km: booking.distance_km })}</Text>
             ) : null}
             {booking.scheduled_for ? (
-              <Text style={styles.scheduledText}>📅 Waqt: {slotLabel(booking.scheduled_for)}</Text>
+              <Text style={styles.scheduledText}>{t('📅 Waqt:')}{' '}{slotLabel(booking.scheduled_for)}</Text>
             ) : null}
             {/* Phone is only sent by the server once the job is accepted */}
             {(booking.customer_phone || ['accepted', 'on_the_way', 'arrived', 'in_progress'].includes(booking.status)) && (
               <View style={styles.contactRow}>
                 {booking.customer_phone ? (
                   <TouchableOpacity style={styles.contactBtn} onPress={() => callNumber(booking.customer_phone)}>
-                    <Text style={styles.contactBtnText}>📞 Call</Text>
+                    <Text style={styles.contactBtnText}>{t('📞 Call')}</Text>
                   </TouchableOpacity>
                 ) : null}
                 <TouchableOpacity style={styles.contactBtn} onPress={() => openDirections(booking)}>
-                  <Text style={styles.contactBtnText}>🗺️ Directions</Text>
+                  <Text style={styles.contactBtnText}>{t('🗺️ Directions')}</Text>
                 </TouchableOpacity>
               </View>
             )}
             <Text style={styles.bookingDetail}>
-              💰 PKR {booking.amount}
+              {t('💰 PKR')}{' '}{booking.amount}
             </Text>
 
             {/* Action Buttons */}
@@ -428,13 +435,13 @@ export default function DashboardScreen({ navigation }) {
                   style={styles.acceptBtn}
                   onPress={() => updateBookingStatus(booking.id, 'accepted')}
                 >
-                  <Text style={styles.acceptBtnText}>✅ Accept</Text>
+                  <Text style={styles.acceptBtnText}>{t('✅ Accept')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={styles.declineBtn}
                   onPress={() => declineBooking(booking)}
                 >
-                  <Text style={styles.declineBtnText}>❌ Decline</Text>
+                  <Text style={styles.declineBtnText}>{t('❌ Decline')}</Text>
                 </TouchableOpacity>
               </View>
             )}
@@ -445,13 +452,13 @@ export default function DashboardScreen({ navigation }) {
                   style={styles.actionBtn}
                   onPress={() => updateBookingStatus(booking.id, 'on_the_way')}
                 >
-                  <Text style={styles.actionBtnText}>🚗 On My Way</Text>
+                  <Text style={styles.actionBtnText}>{t('🚗 On My Way')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={styles.cantMakeBtn}
                   onPress={() => declineBooking(booking)}
                 >
-                  <Text style={styles.cantMakeBtnText}>Can't make it</Text>
+                  <Text style={styles.cantMakeBtnText}>{t('Can\'t make it')}</Text>
                 </TouchableOpacity>
               </>
             )}
@@ -461,7 +468,7 @@ export default function DashboardScreen({ navigation }) {
                 style={styles.actionBtn}
                 onPress={() => updateBookingStatus(booking.id, 'arrived')}
               >
-                <Text style={styles.actionBtnText}>📍 I've Arrived</Text>
+                <Text style={styles.actionBtnText}>{t('📍 I\'ve Arrived')}</Text>
               </TouchableOpacity>
             )}
 
@@ -470,7 +477,7 @@ export default function DashboardScreen({ navigation }) {
                 style={styles.actionBtn}
                 onPress={() => updateBookingStatus(booking.id, 'in_progress')}
               >
-                <Text style={styles.actionBtnText}>🔧 Start Work</Text>
+                <Text style={styles.actionBtnText}>{t('🔧 Start Work')}</Text>
               </TouchableOpacity>
             )}
 
@@ -479,7 +486,7 @@ export default function DashboardScreen({ navigation }) {
                 style={[styles.actionBtn, { backgroundColor: '#10b981' }]}
                 onPress={() => updateBookingStatus(booking.id, 'completed')}
               >
-                <Text style={styles.actionBtnText}>✅ Mark Complete</Text>
+                <Text style={styles.actionBtnText}>{t('✅ Mark Complete')}</Text>
               </TouchableOpacity>
             )}
 
@@ -487,7 +494,7 @@ export default function DashboardScreen({ navigation }) {
               style={styles.detailsLink}
               onPress={() => navigation.navigate('BookingDetail', { id: booking.id })}
             >
-              <Text style={styles.detailsLinkText}>Tafseel dekhein ›</Text>
+              <Text style={styles.detailsLinkText}>{t('Tafseel dekhein ›')}</Text>
             </TouchableOpacity>
           </View>
         ))
@@ -499,7 +506,7 @@ export default function DashboardScreen({ navigation }) {
 }
 
 const callNumber = (phone) => {
-  Linking.openURL(`tel:${phone}`).catch(() => Alert.alert('Error', 'Could not open the phone dialer'));
+  Linking.openURL(`tel:${phone}`).catch(() => Alert.alert(t('Error'), t('Could not open the phone dialer')));
 };
 
 // Opens Google Maps: exact pin when the customer shared their location,
@@ -510,7 +517,7 @@ const openDirections = (booking) => {
   const url = booking.latitude != null && booking.longitude != null && Number.isFinite(lat) && Number.isFinite(lng)
     ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(booking.address || '')}`;
-  Linking.openURL(url).catch(() => Alert.alert('Error', 'Could not open maps'));
+  Linking.openURL(url).catch(() => Alert.alert(t('Error'), t('Could not open maps')));
 };
 
 const getStatusColor = (status) => {

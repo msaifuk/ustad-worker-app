@@ -6,6 +6,7 @@ import {
 import api from '../utils/api';
 import { slotLabel } from '../utils/slots';
 import { pkr } from '../utils/balance';
+import { t } from '../utils/i18n';
 
 const STATUS = {
   pending: ['NAYI JOB', '#f59e0b'],
@@ -34,7 +35,7 @@ const LABELS = {
   in_progress: '🔧 Kaam shuru',
   completed: '🎉 Kaam mukammal',
 };
-const stepLabel = (s) => (s.type === 'cancelled'
+const stepLabel = (s) => t(s.type === 'cancelled'
   ? (s.by === 'customer' ? '❌ Customer ne cancel ki' : '❌ Job cancel ho gayi')
   : LABELS[s.type] || s.type);
 
@@ -58,9 +59,9 @@ export default function BookingDetailScreen({ navigation, route }) {
     } catch (e) {
       if (e.response?.status === 404) {
         setBooking(null);
-        setError('Yeh job ab aapke paas nahi hai.');
+        setError(t('Yeh job ab aapke paas nahi hai.'));
       } else {
-        setError('Internet ka masla hai. Neeche kheench kar dobara koshish karein.');
+        setError(t('Internet ka masla hai. Neeche kheench kar dobara koshish karein.'));
       }
     } finally {
       setLoading(false);
@@ -87,7 +88,7 @@ export default function BookingDetailScreen({ navigation, route }) {
       await api.put(`/bookings/${id}/status`, { status });
       await load();
     } catch (e) {
-      Alert.alert('Error', e.response?.data?.message || 'Could not update booking');
+      Alert.alert(t('Error'), e.response?.data?.message || 'Could not update booking');
       load();
     } finally {
       setBusy(false);
@@ -95,18 +96,18 @@ export default function BookingDetailScreen({ navigation, route }) {
   };
 
   const decline = () => {
-    Alert.alert('Decline this job?', 'Yeh job kisi aur worker ko de di jayegi.', [
-      { text: 'No', style: 'cancel' },
+    Alert.alert(t('Decline this job?'), t('Yeh job kisi aur worker ko de di jayegi.'), [
+      { text: t('No'), style: 'cancel' },
       {
-        text: 'Yes, decline',
+        text: t('Yes, decline'),
         style: 'destructive',
         onPress: async () => {
           setBusy(true);
           try {
             const res = await api.put(`/bookings/${id}/decline`);
-            Alert.alert('Done', res.data.message, [{ text: 'OK', onPress: () => navigation.goBack() }]);
+            Alert.alert(t('Done'), res.data.message, [{ text: t('OK'), onPress: () => navigation.goBack() }]);
           } catch (e) {
-            Alert.alert('Error', e.response?.data?.message || 'Could not decline the job');
+            Alert.alert(t('Error'), e.response?.data?.message || 'Could not decline the job');
           } finally {
             setBusy(false);
           }
@@ -116,7 +117,7 @@ export default function BookingDetailScreen({ navigation, route }) {
   };
 
   const call = () => Linking.openURL(`tel:${booking.customer_phone}`)
-    .catch(() => Alert.alert('Error', 'Could not open the phone dialer'));
+    .catch(() => Alert.alert(t('Error'), t('Could not open the phone dialer')));
 
   const directions = () => {
     const lat = Number(booking.latitude);
@@ -124,7 +125,7 @@ export default function BookingDetailScreen({ navigation, route }) {
     const url = booking.latitude != null && booking.longitude != null && Number.isFinite(lat) && Number.isFinite(lng)
       ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
       : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(booking.address || '')}`;
-    Linking.openURL(url).catch(() => Alert.alert('Error', 'Could not open maps'));
+    Linking.openURL(url).catch(() => Alert.alert(t('Error'), t('Could not open maps')));
   };
 
   if (loading) {
@@ -141,16 +142,16 @@ export default function BookingDetailScreen({ navigation, route }) {
     >
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backText}>← Back</Text>
+          <Text style={styles.backText}>{t('← Back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.title}>Job #{id}</Text>
+        <Text style={styles.title}>{t('Job #')}{id}</Text>
       </View>
 
       {!booking ? (
         <View style={styles.errorBox}>
           <Text style={styles.errorText}>{error}</Text>
           <TouchableOpacity style={styles.retryBtn} onPress={() => { setLoading(true); load(); }}>
-            <Text style={styles.retryText}>Dobara koshish karein</Text>
+            <Text style={styles.retryText}>{t('Dobara koshish karein')}</Text>
           </TouchableOpacity>
         </View>
       ) : (
@@ -161,18 +162,18 @@ export default function BookingDetailScreen({ navigation, route }) {
             <View style={styles.rowBetween}>
               <Text style={styles.service}>{booking.service_name}</Text>
               <View style={[styles.badge, { backgroundColor: statusColor + '25' }]}>
-                <Text style={[styles.badgeText, { color: statusColor }]}>{statusText}</Text>
+                <Text style={[styles.badgeText, { color: statusColor }]}>{t(statusText)}</Text>
               </View>
             </View>
             <Text style={styles.price}>{pkr(booking.amount)}</Text>
-            <Text style={styles.muted}>💵 Customer se cash lein</Text>
+            <Text style={styles.muted}>{t('💵 Customer se cash lein')}</Text>
             {booking.scheduled_for ? (
-              <Text style={styles.scheduled}>📅 Waqt: {slotLabel(booking.scheduled_for)}</Text>
+              <Text style={styles.scheduled}>{t('📅 Waqt:')}{' '}{slotLabel(booking.scheduled_for)}</Text>
             ) : null}
           </View>
 
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>Customer</Text>
+            <Text style={styles.cardTitle}>{t('Customer')}</Text>
             <Text style={styles.name}>👤 {booking.customer_name}</Text>
             <Text style={styles.text}>📍 {booking.address}</Text>
             {booking.notes ? <Text style={styles.note}>📝 {booking.notes}</Text> : null}
@@ -180,15 +181,15 @@ export default function BookingDetailScreen({ navigation, route }) {
               <View style={styles.contactRow}>
                 {booking.customer_phone ? (
                   <TouchableOpacity style={styles.contactBtn} onPress={call}>
-                    <Text style={styles.contactText}>📞 Call</Text>
+                    <Text style={styles.contactText}>{t('📞 Call')}</Text>
                   </TouchableOpacity>
                 ) : null}
                 <TouchableOpacity style={styles.contactBtn} onPress={directions}>
-                  <Text style={styles.contactText}>🗺️ Directions</Text>
+                  <Text style={styles.contactText}>{t('🗺️ Directions')}</Text>
                 </TouchableOpacity>
               </View>
             ) : booking.status === 'pending' ? (
-              <Text style={styles.muted}>Accept karne ke baad number aur directions milenge.</Text>
+              <Text style={styles.muted}>{t('Accept karne ke baad number aur directions milenge.')}</Text>
             ) : null}
             {booking.can_chat || booking.message_count > 0 ? (
               <TouchableOpacity
@@ -196,8 +197,8 @@ export default function BookingDetailScreen({ navigation, route }) {
                 onPress={() => navigation.navigate('Chat', { id: booking.id, name: booking.customer_name })}
               >
                 <Text style={styles.chatText}>
-                  💬 {booking.can_chat ? 'Customer se chat karein' : 'Chat dekhein'}
-                  {booking.unread_messages > 0 ? `  (${booking.unread_messages} naye)` : ''}
+                  💬 {booking.can_chat ? t('Customer se chat karein') : t('Chat dekhein')}
+                  {booking.unread_messages > 0 ? t('  ({unread_messages} naye)', { unread_messages: booking.unread_messages }) : ''}
                 </Text>
               </TouchableOpacity>
             ) : null}
@@ -210,11 +211,11 @@ export default function BookingDetailScreen({ navigation, route }) {
                 onPress={() => advance(next[0])}
                 disabled={busy}
               >
-                {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.nextText}>{next[1]}</Text>}
+                {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.nextText}>{t(next[1])}</Text>}
               </TouchableOpacity>
               {['pending', 'accepted'].includes(booking.status) ? (
                 <TouchableOpacity style={styles.declineBtn} onPress={decline} disabled={busy}>
-                  <Text style={styles.declineText}>{booking.status === 'pending' ? '❌ Decline' : "Can't make it"}</Text>
+                  <Text style={styles.declineText}>{booking.status === 'pending' ? t('❌ Decline') : t('Can\'t make it')}</Text>
                 </TouchableOpacity>
               ) : null}
             </View>
@@ -222,23 +223,23 @@ export default function BookingDetailScreen({ navigation, route }) {
 
           {booking.earning ? (
             <View style={styles.card}>
-              <Text style={styles.cardTitle}>Aapki kamai</Text>
-              <View style={styles.moneyRow}><Text style={styles.text}>Customer ne diye</Text><Text style={styles.text}>{pkr(booking.amount)}</Text></View>
-              <View style={styles.moneyRow}><Text style={styles.text}>Ustad commission</Text><Text style={styles.text}>− {pkr(booking.earning.commission)}</Text></View>
-              <View style={[styles.moneyRow, styles.moneyTotal]}><Text style={styles.netLabel}>Aapka hissa</Text><Text style={styles.netValue}>{pkr(booking.earning.net_amount)}</Text></View>
+              <Text style={styles.cardTitle}>{t('Aapki kamai')}</Text>
+              <View style={styles.moneyRow}><Text style={styles.text}>{t('Customer ne diye')}</Text><Text style={styles.text}>{pkr(booking.amount)}</Text></View>
+              <View style={styles.moneyRow}><Text style={styles.text}>{t('Ustad commission')}</Text><Text style={styles.text}>− {pkr(booking.earning.commission)}</Text></View>
+              <View style={[styles.moneyRow, styles.moneyTotal]}><Text style={styles.netLabel}>{t('Aapka hissa')}</Text><Text style={styles.netValue}>{pkr(booking.earning.net_amount)}</Text></View>
             </View>
           ) : null}
 
           {booking.rating ? (
             <View style={styles.card}>
-              <Text style={styles.cardTitle}>Customer ki rating</Text>
+              <Text style={styles.cardTitle}>{t('Customer ki rating')}</Text>
               <Text style={styles.stars}>{'★'.repeat(booking.rating.value)}<Text style={styles.starsOff}>{'★'.repeat(5 - booking.rating.value)}</Text></Text>
               {booking.rating.review ? <Text style={styles.text}>"{booking.rating.review}"</Text> : null}
             </View>
           ) : null}
 
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>Kya kya hua</Text>
+            <Text style={styles.cardTitle}>{t('Kya kya hua')}</Text>
             {booking.timeline.map((s, i) => (
               <View key={i} style={styles.step}>
                 <View style={styles.stepRail}>
@@ -252,7 +253,7 @@ export default function BookingDetailScreen({ navigation, route }) {
               </View>
             ))}
             {booking.status === 'cancelled' && booking.cancel_reason ? (
-              <Text style={styles.cancelReason}>Wajah: {booking.cancel_reason}</Text>
+              <Text style={styles.cancelReason}>{t('Wajah:')}{' '}{booking.cancel_reason}</Text>
             ) : null}
           </View>
         </View>
