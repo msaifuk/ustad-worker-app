@@ -309,6 +309,10 @@ export default function DashboardScreen({ navigation }) {
         );
       })()}
 
+      <TouchableOpacity style={styles.accountBtn} onPress={() => navigation.navigate('Account')}>
+        <Text style={styles.accountText}>👤 Account, password aur madad</Text>
+      </TouchableOpacity>
+
       {/* Active Bookings */}
       <Text style={styles.sectionTitle}>📋 Bookings</Text>
 
@@ -462,6 +466,19 @@ const getStatusColor = (status) => {
 };
 
 const styles = StyleSheet.create({
+  accountBtn: {
+    marginHorizontal: 16,
+    marginBottom: 16,
+    paddingVertical: 12,
+    borderRadius: 12,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+  },
+  accountText: {
+    color: '#555',
+    fontSize: 14,
+    fontWeight: '600',
+  },
   contactRow: {
     flexDirection: 'row',
     gap: 8,
