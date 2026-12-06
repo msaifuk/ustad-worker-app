@@ -168,6 +168,9 @@ export default function DashboardScreen({ navigation }) {
           <Text style={styles.pendingText}>
             ⏳ Aapka account approval ke intezar mein hai. Verify hone ke baad hi aapko jobs milengi.
           </Text>
+          <TouchableOpacity style={styles.docsBtn} onPress={() => navigation.navigate('Documents')}>
+            <Text style={styles.docsBtnText}>📷 CNIC aur selfie upload karein</Text>
+          </TouchableOpacity>
         </View>
       )}
 
@@ -470,6 +473,18 @@ const getStatusColor = (status) => {
 };
 
 const styles = StyleSheet.create({
+  docsBtn: {
+    marginTop: 10,
+    backgroundColor: '#92400e',
+    borderRadius: 8,
+    paddingVertical: 10,
+    alignItems: 'center',
+  },
+  docsBtnText: {
+    color: '#fff',
+    fontWeight: '600',
+    fontSize: 14,
+  },
   scheduledText: {
     fontSize: 14,
     color: '#6353f7',

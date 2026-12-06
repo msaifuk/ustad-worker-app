@@ -6,6 +6,7 @@ import LoginScreen from './screens/LoginScreen';
 import DashboardScreen from './screens/DashboardScreen';
 import CommissionScreen from './screens/CommissionScreen';
 import AccountScreen from './screens/AccountScreen';
+import DocumentsScreen from './screens/DocumentsScreen';
 import RegisterScreen from './screens/RegisterScreen';
 import ForgotPasswordScreen from './screens/ForgotPasswordScreen';
 
@@ -29,6 +30,7 @@ function AppNavigator() {
           <Stack.Screen name="Dashboard" component={DashboardScreen} />
           <Stack.Screen name="Commission" component={CommissionScreen} />
           <Stack.Screen name="Account" component={AccountScreen} />
+          <Stack.Screen name="Documents" component={DocumentsScreen} />
         </>
       ) : (
         <>

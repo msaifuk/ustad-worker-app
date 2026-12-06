@@ -41,7 +41,14 @@
           }
         }
       ],
-      "expo-notifications"
+      "expo-notifications",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Ustad Partner uses the camera so you can photograph your CNIC and take a selfie for verification.",
+          "photosPermission": "Ustad Partner lets you choose a photo of your CNIC for verification."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
