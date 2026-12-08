@@ -101,7 +101,7 @@ export default function DashboardScreen({ navigation }) {
         setNoLocation(true);
         Alert.alert(
           t('Location band hai'),
-          t('Aap online hain, lekin location ke baghair aapko qareeb ki jobs kam milengi. Settings mein Ustad Partner ko Location ki ijazat dein aur GPS on karein.')
+          t('Aap online hain, lekin location ke baghair aapko koi job nahi milegi. Settings mein Ustad Partner ko Location ki ijazat dein aur GPS on karein.')
         );
       } else {
         if (loc) setNoLocation(false);
