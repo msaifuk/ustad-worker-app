@@ -34,12 +34,14 @@ export default function DocumentsScreen({ navigation }) {
 
   const pick = async (kind, fromCamera) => {
     try {
-      const perm = fromCamera
-        ? await ImagePicker.requestCameraPermissionsAsync()
-        : await ImagePicker.requestMediaLibraryPermissionsAsync();
-      if (!perm.granted) {
-        Alert.alert(t('Ijazat chahiye'), fromCamera ? 'Camera ki ijazat dein.' : 'Photos ki ijazat dein.');
-        return;
+      // The gallery uses Android's photo picker, which needs no permission
+      // (Google Play rejects apps that ask for full photo access without need).
+      if (fromCamera) {
+        const perm = await ImagePicker.requestCameraPermissionsAsync();
+        if (!perm.granted) {
+          Alert.alert(t('Ijazat chahiye'), t('Camera ki ijazat dein.'));
+          return;
+        }
       }
       const options = { mediaTypes: ['images'], quality: 1, allowsEditing: kind !== 'selfie' };
       if (kind === 'selfie') options.cameraType = ImagePicker.CameraType.front;
