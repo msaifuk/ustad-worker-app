@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
     marginTop: 14,
   },
   forgotText: {
-    color: '#6353f7',
+    color: '#4f46e5',
     fontSize: 14,
   },
   registerButton: {
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   registerBold: {
-    color: '#6353f7',
+    color: '#4f46e5',
     fontWeight: 'bold',
   },
   container: {
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
     borderColor: '#eee',
   },
   button: {
-    backgroundColor: '#6353f7',
+    backgroundColor: '#4f46e5',
     borderRadius: 10,
     padding: 16,
     alignItems: 'center',

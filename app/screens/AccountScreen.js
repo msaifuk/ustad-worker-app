@@ -91,7 +91,7 @@ export default function AccountScreen({ navigation }) {
         <Text style={styles.sectionTitle}>{t('💬 Madad (Support)')}</Text>
         <View style={styles.card}>
           {support === null ? (
-            <ActivityIndicator color="#6353f7" />
+            <ActivityIndicator color="#4f46e5" />
           ) : support.phone || support.email ? (
             <>
               {support.phone ? (
@@ -141,11 +141,11 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f8f9fa' },
   header: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
-    padding: 20, paddingTop: 50, backgroundColor: '#1a1a2e',
+    padding: 20, paddingTop: 50, backgroundColor: '#ffffff', borderBottomWidth: 1, borderBottomColor: '#eceef4',
   },
   backBtn: { width: 70 },
-  backText: { color: '#9b93ff', fontSize: 16 },
-  headerTitle: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
+  backText: { color: '#4f46e5', fontSize: 16 },
+  headerTitle: { color: '#1a1a2e', fontSize: 18, fontWeight: 'bold' },
   content: { padding: 16, paddingBottom: 48 },
   card: {
     backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 8,
@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: '#e0e0e0', borderRadius: 10, padding: 12,
     fontSize: 15, marginBottom: 10, color: '#1a1a2e',
   },
-  primaryBtn: { backgroundColor: '#6353f7', borderRadius: 10, padding: 14, alignItems: 'center' },
+  primaryBtn: { backgroundColor: '#4f46e5', borderRadius: 10, padding: 14, alignItems: 'center' },
   primaryText: { color: '#fff', fontWeight: 'bold', fontSize: 15 },
   rowBtn: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#f0f0f0' },
   rowText: { fontSize: 15, color: '#1a1a2e' },

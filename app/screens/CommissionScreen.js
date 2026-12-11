@@ -66,7 +66,7 @@ export default function CommissionScreen({ navigation }) {
       <View style={styles.container}>
         {header}
         <View style={styles.center}>
-          <ActivityIndicator size="large" color="#6353f7" />
+          <ActivityIndicator size="large" color="#4f46e5" />
         </View>
       </View>
     );
@@ -206,11 +206,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 20,
     paddingTop: 50,
-    backgroundColor: '#1a1a2e',
+    backgroundColor: '#ffffff', borderBottomWidth: 1, borderBottomColor: '#eceef4',
   },
   backBtn: { width: 70 },
-  backText: { color: '#9b93ff', fontSize: 16 },
-  headerTitle: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
+  backText: { color: '#4f46e5', fontSize: 16 },
+  headerTitle: { color: '#1a1a2e', fontSize: 18, fontWeight: 'bold' },
   content: { paddingBottom: 40 },
   errorBox: { backgroundColor: '#fee2e2', borderRadius: 12, padding: 14, margin: 16 },
   errorText: { color: '#b91c1c', fontSize: 14 },

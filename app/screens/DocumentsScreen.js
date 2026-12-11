@@ -80,7 +80,7 @@ export default function DocumentsScreen({ navigation }) {
       </View>
 
       {!status ? (
-        <View style={styles.center}><ActivityIndicator size="large" color="#6353f7" /></View>
+        <View style={styles.center}><ActivityIndicator size="large" color="#4f46e5" /></View>
       ) : (
         <ScrollView contentContainerStyle={styles.content}>
           {status.verified ? (
@@ -114,7 +114,7 @@ export default function DocumentsScreen({ navigation }) {
               {!status.verified && (
                 busy === d.kind ? (
                   <View style={styles.uploading}>
-                    <ActivityIndicator color="#6353f7" />
+                    <ActivityIndicator color="#4f46e5" />
                     <Text style={styles.uploadingText}>{t('Upload ho raha hai…')}</Text>
                   </View>
                 ) : (
@@ -141,11 +141,11 @@ const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   header: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
-    padding: 20, paddingTop: 50, backgroundColor: '#1a1a2e',
+    padding: 20, paddingTop: 50, backgroundColor: '#ffffff', borderBottomWidth: 1, borderBottomColor: '#eceef4',
   },
   backBtn: { width: 70 },
-  backText: { color: '#9b93ff', fontSize: 16 },
-  headerTitle: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
+  backText: { color: '#4f46e5', fontSize: 16 },
+  headerTitle: { color: '#1a1a2e', fontSize: 18, fontWeight: 'bold' },
   content: { padding: 16, paddingBottom: 48 },
   banner: { borderRadius: 12, padding: 14, marginBottom: 12 },
   bannerOk: { backgroundColor: '#d1fae5' },
@@ -165,10 +165,10 @@ const styles = StyleSheet.create({
   hint: { fontSize: 13, color: '#666', marginTop: 4, marginBottom: 10 },
   preview: { width: '100%', height: 160, borderRadius: 8, marginBottom: 10, backgroundColor: '#eee' },
   row: { flexDirection: 'row', gap: 8 },
-  primaryBtn: { flex: 1, backgroundColor: '#6353f7', borderRadius: 8, paddingVertical: 11, alignItems: 'center' },
+  primaryBtn: { flex: 1, backgroundColor: '#4f46e5', borderRadius: 8, paddingVertical: 11, alignItems: 'center' },
   primaryText: { color: '#fff', fontWeight: '600' },
-  ghostBtn: { flex: 1, borderWidth: 1, borderColor: '#6353f7', borderRadius: 8, paddingVertical: 11, alignItems: 'center' },
-  ghostText: { color: '#6353f7', fontWeight: '600' },
+  ghostBtn: { flex: 1, borderWidth: 1, borderColor: '#4f46e5', borderRadius: 8, paddingVertical: 11, alignItems: 'center' },
+  ghostText: { color: '#4f46e5', fontWeight: '600' },
   uploading: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8 },
   uploadingText: { color: '#555' },
 });

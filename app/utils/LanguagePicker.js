@@ -20,7 +20,7 @@ export default function LanguagePicker({ dark = false }) {
               await setLang(l.code, () => { setBusy(null); if (LangGate.refresh) LangGate.refresh(); });
             }}
           >
-            {busy === l.code ? <ActivityIndicator size="small" color={on ? '#fff' : '#6353f7'} /> : (
+            {busy === l.code ? <ActivityIndicator size="small" color={on ? '#fff' : '#4f46e5'} /> : (
               <Text style={[styles.text, dark && styles.textDark, on && styles.textOn]}>{l.label}</Text>
             )}
           </TouchableOpacity>
@@ -34,8 +34,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 8, justifyContent: 'center', flexWrap: 'wrap' },
   chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 18, borderWidth: 1, borderColor: '#d9d5fb', backgroundColor: '#fff', minWidth: 80, alignItems: 'center' },
   chipDark: { backgroundColor: 'transparent', borderColor: '#4b4f7a' },
-  chipOn: { backgroundColor: '#6353f7', borderColor: '#6353f7' },
-  text: { color: '#6353f7', fontSize: 14, fontWeight: '600' },
+  chipOn: { backgroundColor: '#4f46e5', borderColor: '#4f46e5' },
+  text: { color: '#4f46e5', fontSize: 14, fontWeight: '600' },
   textDark: { color: '#c7c2fb' },
   textOn: { color: '#fff' },
 });

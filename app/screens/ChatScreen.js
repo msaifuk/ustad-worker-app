@@ -9,8 +9,8 @@ import { t } from '../utils/i18n';
 
 // Colours and quick replies differ between the two apps; the rest is the same file.
 const THEME = {
-  header: '#1a1a2e', headerText: '#fff', back: '#a5a0ff',
-  mine: '#6353f7', mineText: '#fff', theirs: '#fff', theirsText: '#1a1a2e',
+  header: '#ffffff', headerText: '#1a1a2e', back: '#4f46e5',
+  mine: '#4f46e5', mineText: '#fff', theirs: '#fff', theirsText: '#1a1a2e',
 };
 const QUICK = ['Main raste mein hoon', '10 minute mein pohanch raha hoon', 'Main pohanch gaya hoon', 'Ghar ka number bata dein'];
 
@@ -168,10 +168,10 @@ const styles = StyleSheet.create({
   retry: { color: '#ef4444', fontSize: 12, marginTop: 2 },
   quickRow: { paddingHorizontal: 10, paddingVertical: 6, gap: 8 },
   quick: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#d9d5fb', borderRadius: 16, paddingHorizontal: 12, paddingVertical: 6 },
-  quickText: { color: '#6353f7', fontSize: 13 },
+  quickText: { color: '#4f46e5', fontSize: 13 },
   inputRow: { flexDirection: 'row', alignItems: 'flex-end', padding: 10, gap: 8, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: '#eee' },
   input: { flex: 1, minHeight: 42, maxHeight: 120, backgroundColor: '#f6f6fa', borderRadius: 20, paddingHorizontal: 14, paddingVertical: 10, fontSize: 15, color: '#1a1a2e' },
-  sendBtn: { backgroundColor: '#6353f7', borderRadius: 20, paddingHorizontal: 16, paddingVertical: 11 },
+  sendBtn: { backgroundColor: '#4f46e5', borderRadius: 20, paddingHorizontal: 16, paddingVertical: 11 },
   sendText: { color: '#fff', fontWeight: '700' },
   closed: { textAlign: 'center', color: '#888', padding: 14, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: '#eee' },
 });

@@ -39,7 +39,7 @@ export default function ReviewsScreen({ navigation }) {
   useEffect(() => { load(); }, [load]);
 
   if (loading) {
-    return <View style={styles.center}><ActivityIndicator size="large" color="#6353f7" /></View>;
+    return <View style={styles.center}><ActivityIndicator size="large" color="#4f46e5" /></View>;
   }
 
   const stats = data?.stats;
@@ -127,9 +127,9 @@ export default function ReviewsScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f8f9fa' },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#f8f9fa' },
-  header: { padding: 20, paddingTop: 50, backgroundColor: '#1a1a2e', flexDirection: 'row', alignItems: 'center', gap: 16 },
-  backText: { color: '#a5a0ff', fontSize: 16 },
-  title: { fontSize: 20, fontWeight: 'bold', color: '#fff' },
+  header: { padding: 20, paddingTop: 50, backgroundColor: '#ffffff', borderBottomWidth: 1, borderBottomColor: '#eceef4', flexDirection: 'row', alignItems: 'center', gap: 16 },
+  backText: { color: '#4f46e5', fontSize: 16 },
+  title: { fontSize: 20, fontWeight: 'bold', color: '#1a1a2e' },
   body: { padding: 16 },
   card: {
     backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 12,
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
   barTrack: { flex: 1, height: 8, borderRadius: 4, backgroundColor: '#f0f0f0', overflow: 'hidden' },
   barFill: { height: 8, borderRadius: 4, backgroundColor: '#f59e0b' },
   barCount: { width: 26, textAlign: 'right', fontSize: 12, color: '#666' },
-  tip: { fontSize: 13, color: '#6353f7', marginBottom: 12, textAlign: 'center' },
+  tip: { fontSize: 13, color: '#4f46e5', marginBottom: 12, textAlign: 'center' },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   date: { fontSize: 12, color: '#999' },
   review: { fontSize: 15, color: '#333', marginTop: 8, lineHeight: 21 },
@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
   muted: { fontSize: 13, color: '#888', textAlign: 'center', marginTop: 4 },
   errorBox: { alignItems: 'center', padding: 40 },
   errorText: { fontSize: 15, color: '#666', marginBottom: 16 },
-  retryBtn: { backgroundColor: '#6353f7', paddingHorizontal: 20, paddingVertical: 10, borderRadius: 8 },
+  retryBtn: { backgroundColor: '#4f46e5', paddingHorizontal: 20, paddingVertical: 10, borderRadius: 8 },
   retryText: { color: '#fff', fontWeight: '600' },
   staleText: { color: '#b45309', fontSize: 12, marginBottom: 8, textAlign: 'center' },
 });

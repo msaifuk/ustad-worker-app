@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   steps: { backgroundColor: '#f0eeff', borderRadius: 10, padding: 12, marginBottom: 16 },
   stepText: { color: '#3b3480', fontSize: 13, lineHeight: 20 },
   input: { borderWidth: 1, borderColor: '#e0e0e0', borderRadius: 10, padding: 14, fontSize: 16, marginBottom: 14, color: '#1a1a2e' },
-  button: { backgroundColor: '#6353f7', borderRadius: 10, padding: 16, alignItems: 'center', marginTop: 4 },
+  button: { backgroundColor: '#4f46e5', borderRadius: 10, padding: 16, alignItems: 'center', marginTop: 4 },
   buttonText: { color: '#fff', fontSize: 16, fontWeight: 'bold' },
   waBtn: { backgroundColor: '#1f9d55', borderRadius: 10, padding: 13, alignItems: 'center', marginBottom: 14, marginTop: -4 },
   waBtnOff: { backgroundColor: '#8fc9a6' },

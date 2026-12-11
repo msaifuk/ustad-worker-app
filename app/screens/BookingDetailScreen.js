@@ -7,6 +7,7 @@ import api from '../utils/api';
 import { slotLabel } from '../utils/slots';
 import { pkr } from '../utils/balance';
 import { t } from '../utils/i18n';
+import PriceChange from '../utils/PriceChange';
 
 const STATUS = {
   pending: ['NAYI JOB', '#f59e0b'],
@@ -129,7 +130,7 @@ export default function BookingDetailScreen({ navigation, route }) {
   };
 
   if (loading) {
-    return <View style={styles.center}><ActivityIndicator size="large" color="#6353f7" /></View>;
+    return <View style={styles.center}><ActivityIndicator size="large" color="#4f46e5" /></View>;
   }
 
   const [statusText, statusColor] = STATUS[booking?.status] || [booking?.status, '#666'];
@@ -174,6 +175,13 @@ export default function BookingDetailScreen({ navigation, route }) {
             ) : null}
             {booking.scheduled_for ? (
               <Text style={styles.scheduled}>{t('📅 Waqt:')}{' '}{slotLabel(booking.scheduled_for)}</Text>
+            ) : null}
+            {booking.kind === 'custom' ? (
+              <>
+                <Text style={styles.customDesc}>📝 {booking.description}</Text>
+                <Text style={styles.muted}>{t('Custom kaam · customer ke saath tay ki hui price · parts alag')}</Text>
+                <PriceChange booking={booking} onChanged={load} />
+              </>
             ) : null}
           </View>
 
@@ -272,11 +280,12 @@ export default function BookingDetailScreen({ navigation, route }) {
 }
 
 const styles = StyleSheet.create({
+  customDesc: { fontSize: 15, color: '#1a1a2e', marginTop: 10, lineHeight: 21 },
   container: { flex: 1, backgroundColor: '#f8f9fa' },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#f8f9fa' },
-  header: { padding: 20, paddingTop: 50, backgroundColor: '#1a1a2e', flexDirection: 'row', alignItems: 'center', gap: 16 },
-  backText: { color: '#a5a0ff', fontSize: 16 },
-  title: { fontSize: 20, fontWeight: 'bold', color: '#fff' },
+  header: { padding: 20, paddingTop: 50, backgroundColor: '#ffffff', borderBottomWidth: 1, borderBottomColor: '#eceef4', flexDirection: 'row', alignItems: 'center', gap: 16 },
+  backText: { color: '#4f46e5', fontSize: 16 },
+  title: { fontSize: 20, fontWeight: 'bold', color: '#1a1a2e' },
   body: { padding: 16 },
   card: {
     backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 12,
@@ -288,19 +297,19 @@ const styles = StyleSheet.create({
   badgeText: { fontSize: 11, fontWeight: '700' },
   price: { fontSize: 22, fontWeight: 'bold', color: '#10b981', marginTop: 8, marginBottom: 2 },
   muted: { fontSize: 13, color: '#888', marginTop: 4 },
-  scheduled: { fontSize: 14, color: '#6353f7', fontWeight: '600', marginTop: 6 },
+  scheduled: { fontSize: 14, color: '#4f46e5', fontWeight: '600', marginTop: 6 },
   cardTitle: { fontSize: 12, fontWeight: '700', color: '#888', marginBottom: 8, textTransform: 'uppercase' },
   name: { fontSize: 16, fontWeight: 'bold', color: '#1a1a2e', marginBottom: 6 },
   text: { fontSize: 14, color: '#444', marginBottom: 4, lineHeight: 20 },
   note: { fontSize: 14, color: '#b45309', marginBottom: 4, lineHeight: 20 },
   contactRow: { flexDirection: 'row', gap: 10, marginTop: 10 },
-  contactBtn: { flex: 1, backgroundColor: '#6353f7', borderRadius: 8, padding: 12, alignItems: 'center' },
+  contactBtn: { flex: 1, backgroundColor: '#4f46e5', borderRadius: 8, padding: 12, alignItems: 'center' },
   contactText: { color: '#fff', fontWeight: '600', fontSize: 14 },
   actions: { marginBottom: 12 },
   promoNote: { fontSize: 13, color: '#047857', marginTop: 6, lineHeight: 18 },
-  chatBtn: { borderWidth: 1, borderColor: '#6353f7', borderRadius: 8, padding: 12, alignItems: 'center', marginTop: 10, backgroundColor: '#faf9ff' },
-  chatText: { color: '#6353f7', fontWeight: '600', fontSize: 15 },
-  nextBtn: { backgroundColor: '#6353f7', borderRadius: 10, padding: 16, alignItems: 'center' },
+  chatBtn: { borderWidth: 1, borderColor: '#4f46e5', borderRadius: 8, padding: 12, alignItems: 'center', marginTop: 10, backgroundColor: '#faf9ff' },
+  chatText: { color: '#4f46e5', fontWeight: '600', fontSize: 15 },
+  nextBtn: { backgroundColor: '#4f46e5', borderRadius: 10, padding: 16, alignItems: 'center' },
   nextText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
   declineBtn: { backgroundColor: '#fff', borderRadius: 10, padding: 12, alignItems: 'center', marginTop: 8, borderWidth: 1, borderColor: '#ef4444' },
   declineText: { color: '#ef4444', fontWeight: '600', fontSize: 14 },
@@ -320,7 +329,7 @@ const styles = StyleSheet.create({
   cancelReason: { color: '#ef4444', fontSize: 13, marginTop: 4 },
   errorBox: { alignItems: 'center', padding: 40 },
   errorText: { fontSize: 15, color: '#666', textAlign: 'center', marginBottom: 16 },
-  retryBtn: { backgroundColor: '#6353f7', paddingHorizontal: 20, paddingVertical: 10, borderRadius: 8 },
+  retryBtn: { backgroundColor: '#4f46e5', paddingHorizontal: 20, paddingVertical: 10, borderRadius: 8 },
   retryText: { color: '#fff', fontWeight: '600' },
   staleText: { color: '#b45309', fontSize: 12, marginBottom: 8, textAlign: 'center' },
 });

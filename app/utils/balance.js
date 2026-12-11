@@ -2,7 +2,7 @@ import { t } from './i18n';
 // Turns the server's /commission/me answer into what the worker sees.
 // Kept free of React so it can be tested on its own.
 
-export const pkr = (n) => 'PKR ' + Math.round(Number(n) || 0).toLocaleString('en-US');
+export const pkr = (n) => t('PKR') + ' ' + Math.round(Number(n) || 0).toLocaleString('en-US');
 
 // Returns null when there is nothing to show yet.
 export function balanceView(b) {

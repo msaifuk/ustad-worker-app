@@ -114,13 +114,13 @@ export class ErrorBoundary extends React.Component {
           {t('Hamein is masle ki report mil gayi hai. Dobara koshish karein.')}
         </Text>
         <TouchableOpacity
-          style={{ marginTop: 20, backgroundColor: '#6353f7', paddingHorizontal: 24, paddingVertical: 12, borderRadius: 10 }}
+          style={{ marginTop: 20, backgroundColor: '#4f46e5', paddingHorizontal: 24, paddingVertical: 12, borderRadius: 10 }}
           onPress={() => this.setState((s) => ({ failed: false, key: s.key + 1 }))}
         >
           <Text style={{ color: '#fff', fontWeight: 'bold' }}>{t('Dobara koshish karein')}</Text>
         </TouchableOpacity>
         <TouchableOpacity style={{ marginTop: 12 }} onPress={() => Updates.reloadAsync().catch(() => {})}>
-          <Text style={{ color: '#6353f7' }}>{t('App dobara shuru karein')}</Text>
+          <Text style={{ color: '#4f46e5' }}>{t('App dobara shuru karein')}</Text>
         </TouchableOpacity>
       </View>
     );

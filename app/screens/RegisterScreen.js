@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   legalLink: {
-    color: '#6353f7',
+    color: '#4f46e5',
     textDecorationLine: 'underline',
   },
   container: {
@@ -302,8 +302,8 @@ const styles = StyleSheet.create({
     borderColor: '#eee',
   },
   tradeBtnSelected: {
-    backgroundColor: '#6353f7',
-    borderColor: '#6353f7',
+    backgroundColor: '#4f46e5',
+    borderColor: '#4f46e5',
   },
   tradeBtnText: {
     fontSize: 13,
@@ -314,7 +314,7 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
   button: {
-    backgroundColor: '#6353f7',
+    backgroundColor: '#4f46e5',
     borderRadius: 10,
     padding: 16,
     alignItems: 'center',
@@ -334,7 +334,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   linkBold: {
-    color: '#6353f7',
+    color: '#4f46e5',
     fontWeight: 'bold',
   },
 });

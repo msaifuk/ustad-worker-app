@@ -77,7 +77,7 @@ export function LangGate({ children }) {
   if (!ready) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <ActivityIndicator size="large" color="#6353f7" />
+        <ActivityIndicator size="large" color="#4f46e5" />
       </View>
     );
   }
