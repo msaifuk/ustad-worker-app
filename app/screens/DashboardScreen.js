@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import api from '../utils/api';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { slotLabel } from '../utils/slots';
 import { balanceView, paymentLine, pkr } from '../utils/balance';
 import { useOpenBookingFromNotification } from '../utils/openFromNotification';
@@ -51,6 +52,13 @@ export default function DashboardScreen({ navigation }) {
   // Share location while online, so jobs come from nearby and customers can see us coming.
   const [noLocation, setNoLocation] = useState(false);
   useShareLocation(isOnline && !blocked, bookings.some((b) => b.status === 'on_the_way'));
+  // Just signed up: go straight to uploading CNIC and selfie.
+  useEffect(() => {
+    AsyncStorage.getItem('afterSignup').then((v) => {
+      if (v === 'documents') { AsyncStorage.removeItem('afterSignup'); navigation.navigate('Documents'); }
+    }).catch(() => {});
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     if (isOnline) hasLocationPermission().then((ok) => setNoLocation(!ok));
   }, [isOnline]);
@@ -192,7 +200,7 @@ export default function DashboardScreen({ navigation }) {
           <Text style={styles.greeting}>{t('Assalam o Alaikum! 👋')}</Text>
           <Text style={styles.workerName} numberOfLines={1}>{worker?.name}</Text>
           <View style={styles.tagRow}>
-            <Text style={styles.tag}>{t(worker?.trade || '')}</Text>
+            {(profile?.worker?.trades || (worker?.trade ? [worker.trade] : [])).map((tr) => <Text key={tr} style={styles.tag}>{t(tr)}</Text>)}
             {currentLevel ? <Text style={[styles.tag, { color: levelColor, backgroundColor: levelColor + '18' }]}>{currentLevel}</Text> : null}
           </View>
         </View>

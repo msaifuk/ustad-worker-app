@@ -67,8 +67,12 @@ export default function AccountScreen({ navigation }) {
         <View style={styles.card}>
           <Text style={styles.name}>{me.name || '-'}</Text>
           <Text style={styles.detail}>📱 {me.phone || '-'}</Text>
-          {me.trade ? <Text style={styles.detail}>🔧 {me.trade}{me.level ? ` · ${me.level}` : ''}</Text> : null}
+          {me.trade ? <Text style={styles.detail}>🔧 {(me.trades || [me.trade]).map((x) => t(x)).join(', ')}{me.level ? ` · ${me.level}` : ''}</Text> : null}
         </View>
+
+        <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('MyWork')}>
+          <Text style={styles.rowText}>{t('🧰 Mera kaam — meri trades')}  ›</Text>
+        </TouchableOpacity>
 
         <Text style={styles.sectionTitle}>{t('🌐 Zubaan (Language)')}</Text>
         <View style={styles.card}>

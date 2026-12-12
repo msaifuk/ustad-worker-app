@@ -13,6 +13,8 @@ import CommissionScreen from './screens/CommissionScreen';
 import AccountScreen from './screens/AccountScreen';
 import DocumentsScreen from './screens/DocumentsScreen';
 import RegisterScreen from './screens/RegisterScreen';
+import WelcomeScreen from './screens/WelcomeScreen';
+import MyWorkScreen from './screens/MyWorkScreen';
 import ForgotPasswordScreen from './screens/ForgotPasswordScreen';
 import BookingDetailScreen from './screens/BookingDetailScreen';
 import ChatScreen from './screens/ChatScreen';
@@ -50,9 +52,11 @@ function AppNavigator() {
           <Stack.Screen name="BookingDetail" component={BookingDetailScreen} />
           <Stack.Screen name="Chat" component={ChatScreen} />
           <Stack.Screen name="Reviews" component={ReviewsScreen} />
+          <Stack.Screen name="MyWork" component={MyWorkScreen} />
         </>
       ) : (
         <>
+          <Stack.Screen name="Welcome" component={WelcomeScreen} />
           <Stack.Screen name="Login" component={LoginScreen} />
           <Stack.Screen name="Register" component={RegisterScreen} />
           <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />

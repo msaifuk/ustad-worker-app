@@ -63,6 +63,15 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Right after sign-up: the server already returned a login token.
+  const signedUp = async (token, worker) => {
+    await AsyncStorage.setItem('wtoken', token);
+    await AsyncStorage.setItem('worker', JSON.stringify(worker));
+    loggedInRef.current = true;
+    setWorker(worker);
+    registerForPush();
+  };
+
   const logout = async () => {
     // Tell the server to stop sending alerts to this phone (but never block logout for long).
     await Promise.race([unregisterPush(), new Promise((r) => setTimeout(r, 3000))]);
@@ -73,7 +82,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ worker, loading, login, logout }}>
+    <AuthContext.Provider value={{ worker, loading, login, logout, signedUp }}>
       {children}
     </AuthContext.Provider>
   );
