@@ -8,6 +8,7 @@ import { slotLabel } from '../utils/slots';
 import { pkr } from '../utils/balance';
 import { t } from '../utils/i18n';
 import PriceChange from '../utils/PriceChange';
+import JobMap from '../utils/JobMap';
 
 const STATUS = {
   pending: ['NAYI JOB', '#f59e0b'],
@@ -190,6 +191,7 @@ export default function BookingDetailScreen({ navigation, route }) {
             <Text style={styles.name}>👤 {booking.customer_name}</Text>
             <Text style={styles.text}>📍 {booking.address}</Text>
             {booking.notes ? <Text style={styles.note}>📝 {booking.notes}</Text> : null}
+            {CONTACT.includes(booking.status) ? <JobMap latitude={booking.latitude} longitude={booking.longitude} /> : null}
             {CONTACT.includes(booking.status) ? (
               <View style={styles.contactRow}>
                 {booking.customer_phone ? (
