@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity,
   StyleSheet, Alert, ActivityIndicator, RefreshControl, Linking
@@ -6,6 +6,8 @@ import {
 import { useAuth } from '../context/AuthContext';
 import api from '../utils/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useFocusEffect } from '@react-navigation/native';
+import * as Notifications from 'expo-notifications';
 import { slotLabel } from '../utils/slots';
 import { balanceView, paymentLine, pkr } from '../utils/balance';
 import { useOpenBookingFromNotification } from '../utils/openFromNotification';
@@ -63,8 +65,21 @@ export default function DashboardScreen({ navigation }) {
     if (isOnline) hasLocationPermission().then((ok) => setNoLocation(!ok));
   }, [isOnline]);
 
+  // Keep the job list fresh while the dashboard is on screen: a new job is only held for
+  // this worker for a few minutes, so it must show up without pulling down to refresh.
+  // Refreshes when the screen comes into view, every 15 seconds while it stays in view,
+  // and straight away when a notification arrives while the app is open.
+  const fetchRef = useRef(null);
+  fetchRef.current = () => fetchData();
+  useFocusEffect(useCallback(() => {
+    fetchRef.current();
+    const timer = setInterval(() => fetchRef.current(), 15000);
+    return () => clearInterval(timer);
+  }, []));
   useEffect(() => {
-    fetchData();
+    let sub;
+    try { sub = Notifications.addNotificationReceivedListener(() => fetchRef.current()); } catch (_) { /* web / tests */ }
+    return () => { try { sub && sub.remove(); } catch (_) { /* ignore */ } };
   }, []);
 
   // Separate from the rest so a slow or failed balance never breaks the dashboard.
@@ -200,7 +215,7 @@ export default function DashboardScreen({ navigation }) {
           <Text style={styles.greeting}>{t('Assalam o Alaikum! 👋')}</Text>
           <Text style={styles.workerName} numberOfLines={1}>{worker?.name}</Text>
           <View style={styles.tagRow}>
-            {(profile?.worker?.trades || (worker?.trade ? [worker.trade] : [])).map((tr) => <Text key={tr} style={styles.tag}>{t(tr)}</Text>)}
+            {(profile?.worker?.trades || (worker?.trade ? [worker.trade] : [])).map((tr) => <Text key={tr} style={styles.tag} numberOfLines={1}>{t(tr)}</Text>)}
             {currentLevel ? <Text style={[styles.tag, { color: levelColor, backgroundColor: levelColor + '18' }]}>{currentLevel}</Text> : null}
           </View>
         </View>
@@ -530,8 +545,8 @@ const styles = StyleSheet.create({
   hello: { flex: 1, marginHorizontal: 12 },
   greeting: { fontSize: 13, color: '#6b7085' },
   workerName: { fontSize: 19, fontWeight: 'bold', color: INK },
-  tagRow: { flexDirection: 'row', marginTop: 4 },
-  tag: { fontSize: 11.5, fontWeight: '700', color: '#4a5068', backgroundColor: '#e9ebf2', borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, marginRight: 6, overflow: 'hidden' },
+  tagRow: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 4 },
+  tag: { fontSize: 11.5, fontWeight: '700', color: '#4a5068', backgroundColor: '#e9ebf2', borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, marginRight: 6, marginTop: 3, overflow: 'hidden', flexShrink: 0 },
   headerBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
   notice: { flexDirection: 'row', marginHorizontal: 16, marginBottom: 12, borderRadius: 14, padding: 14, borderWidth: 1 },
   noticeDanger: { backgroundColor: '#fef2f2', borderColor: '#fecaca' },
