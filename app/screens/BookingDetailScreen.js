@@ -84,16 +84,22 @@ export default function BookingDetailScreen({ navigation, route }) {
     return () => clearInterval(timer.current);
   }, [booking?.status, load]);
 
+  const advancing = useRef(false);
   const advance = async (status) => {
+    if (advancing.current) return; // a second tap while the first is still on its way
+    advancing.current = true;
     setBusy(true);
     try {
-      await api.put(`/bookings/${id}/status`, { status });
+      await api.put(`/bookings/${id}/status`, { status, from: booking && booking.status });
       await load();
     } catch (e) {
-      Alert.alert(t('Error'), e.response?.data?.message || 'Could not update booking');
+      if (e.response?.data?.code !== 'ALREADY_UPDATED') {
+        Alert.alert(t('Error'), e.response?.data?.message || t('Job update nahi ho saki. Dobara koshish karein.'));
+      }
       load();
     } finally {
       setBusy(false);
+      setTimeout(() => { advancing.current = false; }, 1500); // no double tap onto the next button
     }
   };
 

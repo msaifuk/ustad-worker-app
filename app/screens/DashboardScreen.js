@@ -16,6 +16,15 @@ import { MaterialCommunityIcons as Icon } from '@expo/vector-icons';
 import { currentLocation, hasLocationPermission, useShareLocation } from '../utils/location';
 import { t } from '../utils/i18n';
 
+// What the worker is told after each step.
+const STATUS_DONE = {
+  accepted: 'Job qubool ho gayi. Customer ko bata diya gaya hai.',
+  on_the_way: 'Customer ko bata diya gaya ke aap raste mein hain.',
+  arrived: 'Customer ko bata diya gaya ke aap pohanch gaye hain.',
+  in_progress: 'Kaam shuru ho gaya.',
+  completed: 'Kaam mukammal! Customer se cash lein.',
+};
+
 // Short status words on job cards (translated where shown).
 const STATUS_BADGE = {
   pending: 'NAYI JOB', accepted: 'ACCEPTED', on_the_way: 'RASTE MEIN', arrived: 'POHANCH GAYE',
@@ -145,13 +154,26 @@ export default function DashboardScreen({ navigation }) {
     }
   };
 
-  const updateBookingStatus = async (bookingId, status) => {
+  // One change per job at a time: a second tap while the first is on its way is ignored,
+  // and the server is told which step the worker saw, so a late double tap cannot move the
+  // job two steps (on the way -> arrived by accident).
+  const updating = useRef(new Set());
+  const updateBookingStatus = async (booking, status) => {
+    if (updating.current.has(booking.id)) return;
+    updating.current.add(booking.id);
     try {
-      await api.put(`/bookings/${bookingId}/status`, { status });
-      Alert.alert(t('✅ Updated!'), t('Booking {status}!', { status }));
-      fetchData();
+      await api.put(`/bookings/${booking.id}/status`, { status, from: booking.status });
+      const done = STATUS_DONE[status];
+      if (done) Alert.alert(t('✅ Ho gaya'), t(done));
     } catch (error) {
-      Alert.alert(t('Error'), error.response?.data?.message || 'Could not update booking');
+      if (error.response?.data?.code !== 'ALREADY_UPDATED') {
+        Alert.alert(t('Error'), error.response?.data?.message || t('Job update nahi ho saki. Dobara koshish karein.'));
+      }
+    } finally {
+      fetchData(); // show the job as it really is now, also after an error
+      // The next button appears where the thumb just was: ignore this job's buttons for a
+      // moment so a double tap cannot press it too.
+      setTimeout(() => updating.current.delete(booking.id), 1500);
     }
   };
 
@@ -483,7 +505,7 @@ export default function DashboardScreen({ navigation }) {
 
         {booking.status === 'pending' ? (
           <View style={styles.actionRow}>
-            <TouchableOpacity style={[styles.primary, { flex: 1.4, backgroundColor: '#10b981' }]} onPress={() => updateBookingStatus(booking.id, 'accepted')}>
+            <TouchableOpacity style={[styles.primary, { flex: 1.4, backgroundColor: '#10b981' }]} onPress={() => updateBookingStatus(booking, 'accepted')}>
               <Text style={styles.primaryText}>{t('✅ Accept')}</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.secondary} onPress={() => declineBooking(booking)}>
@@ -491,7 +513,7 @@ export default function DashboardScreen({ navigation }) {
             </TouchableOpacity>
           </View>
         ) : next ? (
-          <TouchableOpacity style={[styles.primary, next[0] === 'completed' && { backgroundColor: '#10b981' }]} onPress={() => updateBookingStatus(booking.id, next[0])}>
+          <TouchableOpacity style={[styles.primary, next[0] === 'completed' && { backgroundColor: '#10b981' }]} onPress={() => updateBookingStatus(booking, next[0])}>
             <Text style={styles.primaryText}>{t(next[1])}</Text>
           </TouchableOpacity>
         ) : null}

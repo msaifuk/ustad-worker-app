@@ -2,6 +2,16 @@
 // Generated from one list shared by both apps; anything missing simply shows the Roman Urdu.
 /* eslint-disable */
 export const STRINGS = {
+  "Job update nahi ho saki. Dobara koshish karein.": ["Couldn't update the job. Please try again.", "جاب اپڈیٹ نہیں ہو سکی۔ دوبارہ کوشش کریں۔"],
+  "Kaam mukammal! Customer se cash lein.": ["Job complete! Collect the cash from the customer.", "کام مکمل! گاہک سے نقد رقم لیں۔"],
+  "Kaam shuru ho gaya.": ["Work started.", "کام شروع ہو گیا۔"],
+  "Customer ko bata diya gaya ke aap pohanch gaye hain.": ["The customer has been told you've arrived.", "گاہک کو بتا دیا گیا کہ آپ پہنچ گئے ہیں۔"],
+  "Customer ko bata diya gaya ke aap raste mein hain.": ["The customer has been told you're on the way.", "گاہک کو بتا دیا گیا کہ آپ راستے میں ہیں۔"],
+  "Job qubool ho gayi. Customer ko bata diya gaya hai.": ["Job accepted. The customer has been told.", "جاب قبول ہو گئی۔ گاہک کو بتا دیا گیا ہے۔"],
+  "✅ Ho gaya": ["✅ Done", "✅ ہو گیا"],
+  "Internet aate hi khud bhej diya jayega — ya abhi dobara bhejein ↻": ["Will send by itself when the internet is back — or tap to send again ↻", "انٹرنیٹ آتے ہی خود بھیج دیا جائے گا — یا ابھی دوبارہ بھیجیں ↻"],
+  "Internet connection nahi hai. Connection check karein aur dobara koshish karein.": ["No internet connection. Check your connection and try again.", "انٹرنیٹ کنکشن نہیں ہے۔ کنکشن چیک کریں اور دوبارہ کوشش کریں۔"],
+  "Internet slow hai — jawab nahi aaya. Dobara koshish karein.": ["The connection is too slow — no reply came. Please try again.", "انٹرنیٹ سست ہے — جواب نہیں آیا۔ دوبارہ کوشش کریں۔"],
   "  ({unread_messages} naye)": ["  ({unread_messages} new)", "  ({unread_messages} نئے)"],
   "  ·  {worker_jobs} jobs": ["  ·  {worker_jobs} jobs", "  ·  {worker_jobs} کام"],
   "1 se 3 tak chunein.": ["Choose 1 to 3.", "1 سے 3 تک چنیں۔"],

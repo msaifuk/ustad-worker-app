@@ -28,6 +28,8 @@ export default function ChatScreen({ navigation, route }) {
   const [offline, setOffline] = useState(false);
   const scroll = useRef(null);
   const timer = useRef(null);
+  const sendRef = useRef(null);
+  const pendingRef = useRef([]);
 
   const load = useCallback(async () => {
     try {
@@ -36,6 +38,8 @@ export default function ChatScreen({ navigation, route }) {
       setCanSend(res.data.can_send);
       if (res.data.other_name) setOther(res.data.other_name);
       setOffline(false);
+      // Back online: messages that could not go out are sent now, by themselves.
+      pendingRef.current.filter((m) => m.failed && m.offline).forEach((m) => sendRef.current && sendRef.current(m.body, m.tmp));
     } catch (e) {
       if (e.response?.status === 404) { setCanSend(false); setMessages([]); }
       else setOffline(true);
@@ -65,10 +69,13 @@ export default function ChatScreen({ navigation, route }) {
       setMessages((list) => (list.some((m) => m.id === res.data.message.id) ? list : [...list, res.data.message]));
     } catch (e) {
       const msg = e.response?.data?.message;
-      setPending((p) => p.map((m) => (m.tmp === tmp ? { ...m, failed: true, error: msg } : m)));
+      setPending((p) => p.map((m) => (m.tmp === tmp ? { ...m, failed: true, error: msg, offline: !!e.offline } : m)));
       if (e.response?.status === 400 && /khatam/.test(msg || '')) setCanSend(false);
     }
   };
+
+  sendRef.current = send;
+  pendingRef.current = pending;
 
   const all = [...messages, ...pending.map((p) => ({ ...p, mine: true, pending: true }))];
 
@@ -108,7 +115,7 @@ export default function ChatScreen({ navigation, route }) {
             </View>
             {m.failed ? (
               <TouchableOpacity onPress={() => send(m.body, m.tmp)}>
-                <Text style={styles.retry}>{m.error && !/khatam/.test(m.error) ? m.error : t('Dobara bhejein ↻')}</Text>
+                <Text style={styles.retry}>{m.offline ? t('Internet aate hi khud bhej diya jayega — ya abhi dobara bhejein ↻') : (m.error && !/khatam/.test(m.error) ? `${m.error}  ${t('Dobara bhejein ↻')}` : t('Dobara bhejein ↻'))}</Text>
               </TouchableOpacity>
             ) : null}
           </View>

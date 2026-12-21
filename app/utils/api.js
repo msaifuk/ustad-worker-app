@@ -1,7 +1,7 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
-import { getLang } from './i18n';
+import { getLang, t } from './i18n';
 
 // The phone apps always use the live server. Only the browser build used by the
 // automated screen tests (e2e/) may point somewhere else, via EXPO_PUBLIC_API_URL.
@@ -44,6 +44,18 @@ api.interceptors.response.use(
       config._retried = true;
       await new Promise((r) => setTimeout(r, 1500));
       return api(config);
+    }
+    // Still no answer: no internet, or the server could not be reached in time. Give every
+    // screen a clear message to show instead of its generic "failed".
+    if (!error.response) {
+      error.offline = true;
+      error.response = {
+        status: 0,
+        data: { message: error.code === 'ECONNABORTED'
+          ? t('Internet slow hai — jawab nahi aaya. Dobara koshish karein.')
+          : t('Internet connection nahi hai. Connection check karein aur dobara koshish karein.') },
+      };
+      return Promise.reject(error);
     }
     const url = error.config?.url || '';
     // Logout's own push-unregister call must not trigger a second "session expired".
