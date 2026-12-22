@@ -11,9 +11,9 @@ import { t } from '../utils/i18n';
 // Workers upload their CNIC (front and back) and a selfie so Ustad can check
 // who they are before they get jobs. Photos are shrunk on the phone before upload.
 const DOCS = [
-  { kind: 'cnic_front', title: 'CNIC - aage ka hissa', hint: 'Card poora nazar aaye aur likhai saaf parhi jaye.' },
-  { kind: 'cnic_back', title: 'CNIC - peeche ka hissa', hint: 'Card ka peechla hissa, poora aur saaf.' },
-  { kind: 'selfie', title: 'Selfie', hint: 'Apna chehra saaf, achhi roshni mein. Topi ya chashma na ho.' },
+  { kind: 'cnic_front', title: 'CNIC - aage ka hissa', hint: 'Poora card, saaf likhai.' },
+  { kind: 'cnic_back', title: 'CNIC - peeche ka hissa', hint: 'Peechla hissa, poora aur saaf.' },
+  { kind: 'selfie', title: 'Selfie', hint: 'Saaf chehra, achhi roshni, topi ya chashma nahi.' },
 ];
 
 export default function DocumentsScreen({ navigation }) {
@@ -86,17 +86,17 @@ export default function DocumentsScreen({ navigation }) {
           {status.verified ? (
             <View style={[styles.banner, styles.bannerOk]}>
               <Text style={styles.bannerTitle}>{t('✅ Aap verified hain')}</Text>
-              <Text style={styles.bannerText}>{t('Documents badalne hon to Ustad support se rabta karein.')}</Text>
+              <Text style={styles.bannerText}>{t('Badalne ke liye support se rabta karein.')}</Text>
             </View>
           ) : status.complete ? (
             <View style={[styles.banner, styles.bannerWait]}>
               <Text style={styles.bannerTitle}>{t('⏳ Documents mil gaye')}</Text>
-              <Text style={styles.bannerText}>{t('Ustad team check kar rahi hai. Approve hote hi aapko notification milegi.')}</Text>
+              <Text style={styles.bannerText}>{t('Check ho raha hai — approve hote hi batayenge.')}</Text>
             </View>
           ) : (
             <View style={[styles.banner, styles.bannerInfo]}>
               <Text style={styles.bannerTitle}>{t('Jobs ke liye 3 photos zaroori hain')}</Text>
-              <Text style={styles.bannerText}>{t('Ye sirf Ustad admin dekh sakte hain. Customers ko kabhi nahi dikhaye jate.')}</Text>
+              <Text style={styles.bannerText}>{t('Sirf Ustad admin dekhte hain, customers nahi.')}</Text>
             </View>
           )}
           {status.failed && <Text style={styles.error}>{t('Status load nahi hua. Internet check karein.')}</Text>}

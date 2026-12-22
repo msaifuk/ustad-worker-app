@@ -5,9 +5,9 @@ import { t } from '../utils/i18n';
 
 const BRAND = '#4f46e5';
 const SLIDES = [
-  { icon: 'map-marker-radius', bg: '#e0f2fe', color: '#0369a1', title: 'Apne ilaqe mein kaam payein', text: 'Qareeb ke customers ki jobs seedha aapke phone par aati hain.' },
-  { icon: 'cash-multiple', bg: '#dcfce7', color: '#15803d', title: 'Fixed price, cash payment', text: 'Price pehle se pata. Kaam ke baad customer aapko cash deta hai.' },
-  { icon: 'star-circle', bg: '#fef3c7', color: '#b45309', title: 'Rating barhayein, zyada kaam', text: 'Achhe kaam se rating aur level barhta hai — aur zyada jobs milti hain.' },
+  { icon: 'map-marker-radius', bg: '#e0f2fe', color: '#0369a1', title: 'Apne ilaqe mein kaam payein', text: 'Qareeb ki jobs, seedha aapke phone par.' },
+  { icon: 'cash-multiple', bg: '#dcfce7', color: '#15803d', title: 'Fixed price, cash payment', text: 'Price pehle se tay, payment cash mein.' },
+  { icon: 'star-circle', bg: '#fef3c7', color: '#b45309', title: 'Rating barhayein, zyada kaam', text: 'Achha kaam, behtar rating, zyada jobs.' },
 ];
 
 // First screen of the worker app for someone not logged in.

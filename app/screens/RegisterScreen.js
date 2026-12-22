@@ -89,7 +89,7 @@ export default function RegisterScreen({ navigation }) {
 
         {step === 0 && (
           <>
-            <Text style={styles.sub}>{t('1 se 3 tak chunein. Inhi trades ki saari jobs aapko milengi.')}</Text>
+            <Text style={styles.sub}>{t('1 se 3 trades chunein.')}</Text>
             <TradePicker value={trades} onChange={setTrades} />
             <Text style={styles.counter}>{t('{n} / 3 chune', { n: trades.length })}</Text>
           </>

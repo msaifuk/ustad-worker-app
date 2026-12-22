@@ -65,7 +65,7 @@ export default function MyWorkScreen({ navigation }) {
           {editTrades ? (
             <>
               <Text style={styles.hint}>{work.is_verified
-                ? t('Nayi trades Ustad ki manzoori ke baad lagengi. Tab tak purani trades ki jobs milti rahengi.')
+                ? t('Nayi trades manzoori ke baad lagengi.')
                 : t('1 se 3 tak chunein.')}</Text>
               <TradePicker value={editTrades} onChange={setEditTrades} />
               <View style={styles.row}>

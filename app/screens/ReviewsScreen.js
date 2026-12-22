@@ -73,7 +73,7 @@ export default function ReviewsScreen({ navigation }) {
               <>
                 <Text style={styles.bigEmpty}>⭐</Text>
                 <Text style={styles.emptyTitle}>{t('Abhi koi rating nahi')}</Text>
-                <Text style={styles.muted}>{t('Kaam mukammal karne ke baad customers aapko rating denge.')}</Text>
+                <Text style={styles.muted}>{t('Har kaam ke baad customer rating dete hain.')}</Text>
               </>
             ) : (
               <View style={styles.summary}>
@@ -98,7 +98,7 @@ export default function ReviewsScreen({ navigation }) {
           </View>
 
           {total > 0 ? (
-            <Text style={styles.tip}>{t('💡 Achhi rating = zyada jobs. Waqt pe pohanchein aur kaam saaf rakhein.')}</Text>
+            <Text style={styles.tip}>{t('💡 Waqt pe pohanchein — achhi rating, zyada jobs.')}</Text>
           ) : null}
 
           {data.ratings.map((r) => (

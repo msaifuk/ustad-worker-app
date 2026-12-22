@@ -102,7 +102,7 @@ export default function ChatScreen({ navigation, route }) {
         {loading ? <ActivityIndicator color={THEME.mine} style={{ marginTop: 40 }} /> : null}
         {!loading && all.length === 0 ? (
           <Text style={styles.empty}>
-            {t('Abhi koi message nahi.')}{'\n'}{t('Yahan aap job ke baare mein baat kar sakte hain.')}
+            {t('Abhi koi message nahi.')}{'\n'}{t('Job ke baare mein yahan baat karein.')}
           </Text>
         ) : null}
         {all.map((m) => (

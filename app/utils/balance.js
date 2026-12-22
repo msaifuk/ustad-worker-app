@@ -14,7 +14,7 @@ export function balanceView(b) {
     return {
       tone: 'danger',
       headline: t('{amount} baqi hai', { amount: pkr(owed) }),
-      note: t('Nai jobs ruki hui hain kyunke baqi raqam {limit} se zyada hai. Ustad ko payment karein, phir jobs dobara milengi.', { limit: pkr(limit) }),
+      note: t('Jobs ruki hain — payment karein.', { limit: pkr(limit) }),
     };
   }
   if (b.owed < 0) {
@@ -22,23 +22,23 @@ export function balanceView(b) {
     return {
       tone: 'ok',
       headline: t('Ustad aapko {amount} dega', { amount: pkr(-b.owed) }),
-      note: t('Customers ke promo discounts ki raqam. Ustad yeh aapko jald bhej dega.'),
+      note: t('Promo discounts ki raqam.'),
     };
   }
   if (owed <= 0) {
-    return { tone: 'ok', headline: t('Sab clear hai ✅'), note: t('Aap par Ustad ka koi hissa baqi nahi.') };
+    return { tone: 'ok', headline: t('Sab clear hai ✅'), note: t('Kuch baqi nahi.') };
   }
   if (limit > 0 && owed >= limit * 0.75) {
     return {
       tone: 'warn',
       headline: t('{amount} baqi hai', { amount: pkr(owed) }),
-      note: t('{limit} tak pohanchne par nai jobs ruk jayengi. Jaldi payment kar dein.', { limit: pkr(limit) }),
+      note: t('{limit} par jobs ruk jayengi.', { limit: pkr(limit) }),
     };
   }
   return {
     tone: 'normal',
     headline: t('{amount} baqi hai', { amount: pkr(owed) }),
-    note: t('Yeh har job par Ustad ka hissa (commission) hai. Ustad ko payment karte rahein.'),
+    note: t('Aapki jobs ka commission.'),
   };
 }
 

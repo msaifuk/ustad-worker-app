@@ -177,7 +177,7 @@ export default function BookingDetailScreen({ navigation, route }) {
             <Text style={styles.muted}>{t('💵 Customer se cash lein')}</Text>
             {booking.discount > 0 ? (
               <Text style={styles.promoNote}>
-                {t('🎁 Customer ne promo lagaya: asal qeemat {amount}. Baqi {discount} Ustad aapko dega (commission mein kat jayega).', { amount: pkr(booking.amount), discount: pkr(booking.discount) })}
+                {t('🎁 Promo: asal qeemat {amount} — {discount} Ustad dega.', { amount: pkr(booking.amount), discount: pkr(booking.discount) })}
               </Text>
             ) : null}
             {booking.scheduled_for ? (
@@ -186,7 +186,7 @@ export default function BookingDetailScreen({ navigation, route }) {
             {booking.kind === 'custom' ? (
               <>
                 <Text style={styles.customDesc}>📝 {booking.description}</Text>
-                <Text style={styles.muted}>{t('Custom kaam · customer ke saath tay ki hui price · parts alag')}</Text>
+                <Text style={styles.muted}>{t('Custom kaam · tay shuda price · parts alag')}</Text>
                 <PriceChange booking={booking} onChanged={load} />
               </>
             ) : null}
@@ -210,7 +210,7 @@ export default function BookingDetailScreen({ navigation, route }) {
                 </TouchableOpacity>
               </View>
             ) : booking.status === 'pending' ? (
-              <Text style={styles.muted}>{t('Accept karne ke baad number aur directions milenge.')}</Text>
+              <Text style={styles.muted}>{t('Accept par number aur raasta milega.')}</Text>
             ) : null}
             {booking.can_chat || booking.message_count > 0 ? (
               <TouchableOpacity

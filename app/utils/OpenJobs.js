@@ -60,7 +60,7 @@ export default function OpenJobs({ active, refreshKey }) {
   return (
     <View style={styles.wrap}>
       <Text style={styles.title}>{t('🙋 Qareeb ke custom kaam ({n})', { n: jobs.length })}</Text>
-      <Text style={styles.sub}>{t('Customer ne kaam aur budget bataya hai. Budget par haan karein ya apni price bhejein.')}</Text>
+      <Text style={styles.sub}>{t('Budget par haan karein ya apni price bhejein.')}</Text>
       {jobs.map((j) => (
         <View key={j.id} style={styles.card}>
           <View style={styles.rowBetween}>

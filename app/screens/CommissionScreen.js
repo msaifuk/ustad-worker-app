@@ -99,7 +99,7 @@ export default function CommissionScreen({ navigation }) {
               <View style={styles.blockedBox}>
                 <Text style={styles.blockedTitle}>{t('⛔ Nayi jobs band hain')}</Text>
                 <Text style={styles.blockedText}>
-                  {t('Aap par {amount} commission baqi hai. Ustad ko payment dein taake jobs dobara milna shuru ho jayein.', { amount: rs(owed) })}
+                  {t('Jobs ruki hain — {amount} ada karein.', { amount: rs(owed) })}
                 </Text>
               </View>
             )}
@@ -107,7 +107,7 @@ export default function CommissionScreen({ navigation }) {
             {nearLimit && (
               <View style={styles.warnBox}>
                 <Text style={styles.warnText}>
-                  {t('⚠️ Aap limit ke qareeb hain. Jobs band hone se pehle commission ada karein.')}
+                  {t('⚠️ Limit qareeb hai — jaldi ada karein.')}
                 </Text>
               </View>
             )}

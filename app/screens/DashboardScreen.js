@@ -141,7 +141,7 @@ export default function DashboardScreen({ navigation }) {
         setNoLocation(true);
         Alert.alert(
           t('Location band hai'),
-          t('Aap online hain, lekin location ke baghair aapko koi job nahi milegi. Settings mein Ustad Partner ko Location ki ijazat dein aur GPS on karein.')
+          t('Location ke baghair job nahi milegi. Settings mein Location aur GPS on karein.')
         );
       } else {
         if (loc) setNoLocation(false);
@@ -263,7 +263,7 @@ export default function DashboardScreen({ navigation }) {
         <View style={[styles.notice, styles.noticeWarn]}>
           <Icon name="account-clock-outline" size={22} color="#b45309" />
           <View style={styles.noticeBody}>
-            <Text style={styles.noticeText}>{t('⏳ Aapka account approval ke intezar mein hai. Verify hone ke baad hi aapko jobs milengi.')}</Text>
+            <Text style={styles.noticeText}>{t('⏳ Approval ka intezar — verify hote hi jobs milengi.')}</Text>
             <TouchableOpacity style={styles.noticeBtn} onPress={() => navigation.navigate('Documents')}>
               <Text style={styles.noticeBtnText}>{t('📷 CNIC aur selfie upload karein')}</Text>
             </TouchableOpacity>
@@ -277,7 +277,7 @@ export default function DashboardScreen({ navigation }) {
           <Icon name="alert-circle-outline" size={22} color="#b91c1c" />
           <View style={styles.noticeBody}>
             <Text style={[styles.noticeTitle, { color: '#991b1b' }]}>{t('⚠️ Nai jobs ruki hui hain')}</Text>
-            <Text style={styles.noticeText}>{t('Aap par {amount} baqi hain. Ustad ko payment karein, phir jobs dobara milengi.', { amount: pkr(balance.owed) })}</Text>
+            <Text style={styles.noticeText}>{t('{amount} baqi — payment karein, phir jobs milengi.', { amount: pkr(balance.owed) })}</Text>
           </View>
         </TouchableOpacity>
       )}
@@ -292,7 +292,7 @@ export default function DashboardScreen({ navigation }) {
                 <Text style={styles.statusTitle}>{isOnline ? t('Aap online hain') : t('Aap offline hain')}</Text>
               </View>
               <Text style={styles.statusSub}>
-                {isOnline ? t('Qareeb ke customers ki jobs aap tak aa rahi hain') : t('Online ho kar naye kaam payein')}
+                {isOnline ? t('Jobs aap tak aa rahi hain') : t('Jobs ke liye online ho jayein')}
               </Text>
             </View>
             <TouchableOpacity
@@ -313,7 +313,7 @@ export default function DashboardScreen({ navigation }) {
               else Linking.openSettings().catch(() => {});
             }}>
               <Icon name="map-marker-off-outline" size={18} color="#fde68a" />
-              <Text style={styles.locWarnText}>{t('📍 Location band hai — qareeb ki jobs nahi milengi. Yahan tap karke Location ki ijazat dein.')}</Text>
+              <Text style={styles.locWarnText}>{t('📍 Location band hai — on karne ke liye tap karein.')}</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -336,8 +336,8 @@ export default function DashboardScreen({ navigation }) {
             </View>
             <View style={styles.statDivider} />
             <View style={styles.stat}>
-              <Text style={[styles.statValue, Number(earnings.pending_payment) > 0 && { color: '#b45309' }]}>{pkr(earnings.pending_payment)}</Text>
-              <Text style={styles.statLabel}>{t('Pending')}</Text>
+              <Text style={styles.statValue}>{pkr(earnings.all_time)}</Text>
+              <Text style={styles.statLabel}>{t('Total')}</Text>
             </View>
           </View>
         </View>
@@ -357,10 +357,10 @@ export default function DashboardScreen({ navigation }) {
                 <View style={styles.progressBar}>
                   <View style={[styles.progressFill, { width: `${levelProgress.percentage}%`, backgroundColor: levelColor }]} />
                 </View>
-                <Text style={styles.halfNote}>{levelProgress.message}</Text>
+                <Text style={styles.halfNote}>{levelProgress.jobsNeeded === 1 ? t('1 job mein {level}', { level: levelProgress.nextLevel }) : t('{n} jobs mein {level}', { n: levelProgress.jobsNeeded, level: levelProgress.nextLevel })}</Text>
               </>
             ) : (
-              <Text style={styles.halfNote}>{t('🏆 Aap Legend hain! Pakistan ke best workers mein se ek!')}</Text>
+              <Text style={styles.halfNote}>{t('🏆 Aap Legend hain!')}</Text>
             )}
             <Text style={styles.halfMeta}>{t('{n} jobs · commission {c}%', { n: levelProgress.currentJobs, c: levelProgress.commission })}</Text>
           </View>
@@ -423,7 +423,7 @@ export default function DashboardScreen({ navigation }) {
         <View style={styles.empty}>
           <View style={styles.emptyIcon}><Icon name={isOnline ? 'radar' : 'power-sleep'} size={30} color={BRAND} /></View>
           <Text style={styles.emptyText}>{isOnline ? t('Abhi koi booking nahi hai') : t('Aap offline hain')}</Text>
-          <Text style={styles.emptySubtext}>{isOnline ? t('Online rahein — bookings ayengi!') : t('Online ho kar naye kaam payein')}</Text>
+          <Text style={styles.emptySubtext}>{isOnline ? t('Online rahein — bookings ayengi!') : t('Jobs ke liye online ho jayein')}</Text>
         </View>
       )}
 
