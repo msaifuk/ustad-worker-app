@@ -5,6 +5,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { LangGate } from './utils/i18n';
 import { installCrashReporting, ErrorBoundary, setCurrentScreen } from './utils/crash';
+import UpdateGate from './utils/UpdateGate';
 
 // Report crashes to our server (and send any saved from last time).
 installCrashReporting();
@@ -76,9 +77,11 @@ export default function RootLayout() {
   return (
     <LangGate>
       <ErrorBoundary>
-        <AuthProvider>
-          <AppNavigator />
-        </AuthProvider>
+        <UpdateGate>
+          <AuthProvider>
+            <AppNavigator />
+          </AuthProvider>
+        </UpdateGate>
       </ErrorBoundary>
     </LangGate>
   );

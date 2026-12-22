@@ -2,6 +2,11 @@
 // Generated from one list shared by both apps; anything missing simply shows the Roman Urdu.
 /* eslint-disable */
 export const STRINGS = {
+  "Aapka version: {v}": ["Your version: {v}", "آپ کا ورژن: {v}"],
+  "Update kar liya? Dobara check karein": ["Updated already? Check again", "اپڈیٹ کر لی؟ دوبارہ چیک کریں"],
+  "App update karein": ["Update the app", "ایپ اپڈیٹ کریں"],
+  "Yeh version ab kaam nahi karta. Jari rakhne ke liye app update karein.": ["This version no longer works. Please update the app to continue.", "یہ ورژن اب کام نہیں کرتا۔ جاری رکھنے کے لیے ایپ اپڈیٹ کریں۔"],
+  "Naya version zaroori hai": ["Update needed", "نیا ورژن ضروری ہے"],
   "Job ke baare mein yahan baat karein.": ["Talk about the job here.", "جاب کے بارے میں یہاں بات کریں۔"],
   "Budget par haan karein ya apni price bhejein.": ["Accept the budget or send your price.", "بجٹ قبول کریں یا اپنی قیمت بھیجیں۔"],
   "Accept par number aur raasta milega.": ["Number and directions after you accept.", "قبول کرنے پر نمبر اور راستہ ملے گا۔"],
